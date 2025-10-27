@@ -5,7 +5,6 @@ import com.hospital.ControleHospital.infrastructure.entity.HospitalEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.HospitalRepository;
 import com.hospital.ControleHospital.mapper.HospitalMapper;
-import org.apache.logging.slf4j.SLF4JLogger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

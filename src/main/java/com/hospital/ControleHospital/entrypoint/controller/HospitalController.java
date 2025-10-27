@@ -20,7 +20,7 @@ public class HospitalController {
     private HospitalService hospitalService;
 
     @PostMapping
-    public ResponseEntity<ResponseDto<HospitalDto>> cadastrar(@RequestBody HospitalDto novoHospitalDto){
+    public ResponseEntity<ResponseDto<HospitalDto>> cadastrar(@RequestBody HospitalDto novoHospitalDto) {
 
         HospitalDto hospitalDto = HospitalMapper.domainParaDto(
                 hospitalService.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))

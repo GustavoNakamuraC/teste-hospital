@@ -12,6 +12,7 @@ public class Ala {
         this.hospital = hospital;
     }
 
+
     public Long getId() {
         return id;
     }

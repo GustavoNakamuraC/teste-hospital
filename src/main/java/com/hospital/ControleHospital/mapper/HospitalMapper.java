@@ -13,7 +13,7 @@ public class HospitalMapper {
         );
     }
 
-    public static HospitalDto  domainParaDto(Hospital domain) {
+    public static HospitalDto domainParaDto(Hospital domain) {
         return new HospitalDto(
                 domain.getId(),
                 domain.getNome()

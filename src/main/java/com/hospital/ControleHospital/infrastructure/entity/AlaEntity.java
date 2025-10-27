@@ -46,4 +46,13 @@ public class AlaEntity {
     public void setHospital(HospitalEntity hospital) {
         this.hospital = hospital;
     }
+
+    @Override
+    public String toString() {
+        return "AlaEntity{" +
+                "id=" + id +
+                ", especialidade='" + especialidade + '\'' +
+                ", hospital=" + hospital +
+                '}';
+    }
 }

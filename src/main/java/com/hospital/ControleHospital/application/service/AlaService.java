@@ -15,7 +15,7 @@ public class AlaService {
     @Autowired
     private HospitalService hospitalService;
 
-    public Ala cadastrarAla(Ala novaAla, Integer qtdQuartos, Integer qtdLeitos){
+    public Ala cadastrarAla(Ala novaAla, Integer qtdQuartos, Integer qtdLeitos) {
 
         Hospital hospital = hospitalService.consultarHospitalPorId(novaAla.getHospital().getId());
         novaAla.setHospital(hospital);
