@@ -2,6 +2,7 @@ package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.AlaService;
 import com.hospital.ControleHospital.entrypoint.dto.AlaDto;
+import com.hospital.ControleHospital.entrypoint.dto.AlaRequestDto;
 import com.hospital.ControleHospital.entrypoint.dto.ResponseDto;
 import com.hospital.ControleHospital.mapper.AlaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,12 +18,13 @@ public class AlaController {
     private AlaService alaService;
 
     @PostMapping
-    public ResponseEntity<ResponseDto<AlaDto>> cadastrar(@RequestBody AlaDto novaAlaDto, @RequestParam Integer qtdQuartos, @RequestParam Integer qtdLeitos) {
+    public ResponseEntity<AlaDto> cadastrar(@RequestBody AlaRequestDto alaRequest) {
+        AlaDto dtoRequest = new AlaDto(null, alaRequest.getEspecialidade(), alaRequest.getHospital());
 
         AlaDto alaDto = AlaMapper.domainParaDto(
-                alaService.cadastrarAla(AlaMapper.dtoParaDomain(novaAlaDto), qtdQuartos, qtdLeitos)
+                alaService.cadastrarAla(AlaMapper.dtoParaDomain(dtoRequest), alaRequest.getQtdQuartos(), alaRequest.getQtdLeitos())
         );
-        ResponseDto<AlaDto> responseDto = new ResponseDto<>(alaDto);
+//        ResponseDto<AlaDto> responseDto = new ResponseDto<>(alaDto);
 
         return ResponseEntity.created(
                 UriComponentsBuilder
@@ -30,6 +32,6 @@ public class AlaController {
                         .path("/alas/{id}")
                         .buildAndExpand(alaDto.getId())
                         .toUri()
-        ).body(responseDto);
+        ).body(alaDto);
     }
 }

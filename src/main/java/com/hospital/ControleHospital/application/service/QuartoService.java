@@ -1,0 +1,33 @@
+package com.hospital.ControleHospital.application.service;
+
+import com.hospital.ControleHospital.domain.Ala;
+import com.hospital.ControleHospital.domain.Quarto;
+import com.hospital.ControleHospital.domain.Status;
+import com.hospital.ControleHospital.infrastructure.dataprovider.QuartoDataProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class QuartoService {
+
+    @Autowired
+    private QuartoDataProvider dataProvider;
+
+    public void cadastrarQuarto(Integer qtdQuartos, Ala ala){
+
+        Quarto novoQuarto = new Quarto(
+                null,
+                null,
+                Status.LIBERADO,
+                ala
+        );
+
+        for (int i=0;i<qtdQuartos;i++){
+            String codigo = ala.getEspecialidade().substring(0, 3).toUpperCase() + (i+1);
+            novoQuarto.setCodigo(codigo);
+
+            dataProvider.salvar(novoQuarto);
+        }
+    }
+
+}

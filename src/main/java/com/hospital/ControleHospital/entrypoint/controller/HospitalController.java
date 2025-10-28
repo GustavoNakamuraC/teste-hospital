@@ -5,6 +5,7 @@ import com.hospital.ControleHospital.entrypoint.dto.HospitalDto;
 import com.hospital.ControleHospital.entrypoint.dto.ResponseDto;
 import com.hospital.ControleHospital.mapper.HospitalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,13 +20,17 @@ public class HospitalController {
     @Autowired
     private HospitalService hospitalService;
 
-    @PostMapping
-    public ResponseEntity<ResponseDto<HospitalDto>> cadastrar(@RequestBody HospitalDto novoHospitalDto) {
+    @PostMapping(
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<HospitalDto> cadastrar(@RequestBody HospitalDto novoHospitalDto) {
 
         HospitalDto hospitalDto = HospitalMapper.domainParaDto(
                 hospitalService.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))
         );
-        ResponseDto<HospitalDto> responseDto = new ResponseDto(hospitalDto);
+
+        System.out.println(hospitalDto);
+//        ResponseDto<HospitalDto> responseDto = new ResponseDto<>(hospitalDto);
 
         return ResponseEntity.created(
                 UriComponentsBuilder
@@ -33,6 +38,6 @@ public class HospitalController {
                         .path("/hospitais/{id}")
                         .buildAndExpand(hospitalDto.getId())
                         .toUri()
-        ).body(responseDto);
+        ).body(hospitalDto);
     }
 }

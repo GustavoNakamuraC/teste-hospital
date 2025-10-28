@@ -5,11 +5,13 @@ import com.hospital.ControleHospital.infrastructure.entity.AlaEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.AlaRepository;
 import com.hospital.ControleHospital.mapper.AlaMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class AlaDataProvider {
 
+    @Autowired
     private AlaRepository repository;
 
     public Ala salvar(Ala novaAla) {

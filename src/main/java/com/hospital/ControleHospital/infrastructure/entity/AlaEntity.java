@@ -11,6 +11,7 @@ public class AlaEntity {
     private Long id;
     private String especialidade;
     @ManyToOne
+    @JoinColumn(name = "hospital_id")
     private HospitalEntity hospital;
 
     public AlaEntity() {

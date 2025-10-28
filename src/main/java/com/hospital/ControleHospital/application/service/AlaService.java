@@ -15,15 +15,22 @@ public class AlaService {
     @Autowired
     private HospitalService hospitalService;
 
+    @Autowired
+    private QuartoService quartoService;
+
     public Ala cadastrarAla(Ala novaAla, Integer qtdQuartos, Integer qtdLeitos) {
 
         Hospital hospital = hospitalService.consultarHospitalPorId(novaAla.getHospital().getId());
         novaAla.setHospital(hospital);
 
+        Ala alaSalva = dataProvider.salvar(novaAla);
+
         // Cadastrar quartos
+        quartoService.cadastrarQuarto(qtdQuartos, alaSalva);
 
         // Cadastrar leitos (ver se não é dentro de quartos)
+        System.out.println(qtdLeitos);
 
-        return dataProvider.salvar(novaAla);
+        return alaSalva;
     }
 }

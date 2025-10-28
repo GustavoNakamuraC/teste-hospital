@@ -4,8 +4,16 @@ public class Quarto {
 
     private Long id;
     private String codigo;
-    private String status;
+    private Status status;
     private Ala ala;
+
+    public Quarto(Long id, String codigo, Status status, Ala ala) {
+        this.id = id;
+        this.codigo = codigo;
+        this.status = status;
+        this.ala = ala;
+    }
+
 
     public Long getId() {
         return id;
@@ -23,11 +31,11 @@ public class Quarto {
         this.codigo = codigo;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 
