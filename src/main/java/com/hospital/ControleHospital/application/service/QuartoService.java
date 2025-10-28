@@ -1,10 +1,9 @@
 package com.hospital.ControleHospital.application.service;
 
-import com.hospital.ControleHospital.domain.Ala;
-import com.hospital.ControleHospital.domain.Quarto;
-import com.hospital.ControleHospital.domain.Status;
+import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.QuartoDataProvider;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,7 +14,14 @@ public class QuartoService {
     @Autowired
     private QuartoDataProvider dataProvider;
 
-    public void cadastrarQuarto(Integer qtdQuartos, Ala ala){
+    @Autowired
+    private PacienteService pacienteService;
+
+    @Autowired
+    @Lazy
+    private LeitoService leitoService;
+
+    public void cadastrarQuarto(Integer qtdQuartos, Ala ala) {
 
         Quarto novoQuarto = new Quarto(
                 null,
@@ -32,7 +38,15 @@ public class QuartoService {
         }
     }
 
-    public List<Quarto> consutarTodosPorEspecialidade(String alaEspecialidade){
+    public Quarto consultarQuartoPorPaciente(Long idPaciente) {
+
+        pacienteService.consultarPorId(idPaciente);
+        Leito leitoConsultado = leitoService.consultarPorPacienteId(idPaciente);
+
+        return leitoConsultado.getQuarto();
+    }
+
+    public List<Quarto> consutarTodosPorEspecialidade(String alaEspecialidade) {
         return dataProvider.consultarTodosPorEspecialidade(alaEspecialidade);
     }
 

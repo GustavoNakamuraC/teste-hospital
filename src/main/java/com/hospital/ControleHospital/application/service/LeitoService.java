@@ -1,13 +1,16 @@
 package com.hospital.ControleHospital.application.service;
 
+import com.hospital.ControleHospital.application.exception.LeitoNaoEncontradoException;
 import com.hospital.ControleHospital.application.exception.LeitosIndisponiveisException;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LeitoDataProvider;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LeitoService {
@@ -16,6 +19,7 @@ public class LeitoService {
     private LeitoDataProvider dataprovider;
 
     @Autowired
+    @Lazy
     private QuartoService quartoService;
 
     @Autowired
@@ -50,7 +54,7 @@ public class LeitoService {
 
     public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente) {
 
-        List<Leito> leitosDisponiveis = consultarLeitosDisponiveisPorEspecialidade(alaEspecialidade);
+        List<Leito> leitosDisponiveis = consultarLeitosLivresPorEspecialidade(alaEspecialidade);
 
         if (leitosDisponiveis.isEmpty()){
             throw new LeitosIndisponiveisException("Nenhum leito disponível para a especialidade " + alaEspecialidade + " no momento.");
@@ -90,8 +94,17 @@ public class LeitoService {
         return logInternacaoService.cadastrarLog(logInternadoSalvo);
     }
 
-    private List<Leito> consultarLeitosDisponiveisPorEspecialidade(String alaEspecialidade) {
-        return dataprovider.consultarDisponiveisPorEspecialidade(alaEspecialidade);
+    public List<Leito> consultarLeitosLivresPorEspecialidade(String alaEspecialidade) {
+        return dataprovider.consultarLivresPorEspecialidade(alaEspecialidade);
     }
 
+    public Leito consultarPorPacienteId(Long idPaciente) {
+        Optional<Leito> leitoOptional = dataprovider.consultarPorPacienteId(idPaciente);
+
+        if (leitoOptional.isEmpty()) {
+            throw new LeitoNaoEncontradoException("Leito por id do paciente nao encontrado.");
+        }
+
+        return leitoOptional.get();
+    }
 }

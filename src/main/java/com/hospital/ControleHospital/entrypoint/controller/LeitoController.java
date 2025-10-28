@@ -1,12 +1,17 @@
 package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.LeitoService;
+import com.hospital.ControleHospital.domain.Leito;
+import com.hospital.ControleHospital.entrypoint.dto.LeitoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoRequestDto;
+import com.hospital.ControleHospital.mapper.LeitoMapper;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/leitos")
@@ -14,6 +19,15 @@ public class LeitoController {
 
     @Autowired
     private LeitoService service;
+
+    @GetMapping("/{especialidade}/livre")
+    public ResponseEntity<List<LeitoDto>> consultarLeitosLivresPorEspecialidade(@PathVariable String especialidade) {
+
+        List<LeitoDto> leitosLivres = service.consultarLeitosLivresPorEspecialidade(especialidade).stream()
+                .map(LeitoMapper::domainParaDto).toList();
+
+        return ResponseEntity.ok(leitosLivres);
+    }
 
     @PatchMapping("/internar")
     public ResponseEntity<LogInternacaoDto> internarPaciente(@RequestBody LogInternacaoRequestDto logInternacaoRequestDto) {

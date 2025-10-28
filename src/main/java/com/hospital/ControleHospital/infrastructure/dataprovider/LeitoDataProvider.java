@@ -31,9 +31,10 @@ public class LeitoDataProvider {
         return LeitoMapper.entityParaDomain(leitoEntity);
     }
 
-    public List<Leito> consultarDisponiveisPorEspecialidade(String alaEspecialidade) {
+    public List<Leito> consultarLivresPorEspecialidade(String alaEspecialidade) {
 
         List<LeitoEntity> leitoEntityList;
+
         try {
             leitoEntityList = repository.findAllByStatusAndQuartoAlaEspecialidade(Status.LIBERADO, alaEspecialidade);
         } catch (Exception e) {
