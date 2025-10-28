@@ -28,6 +28,10 @@ public class LeitoService {
     @Autowired
     private LogInternacaoService logInternacaoService;
 
+    public List<Leito> consultarTodosLeitos() {
+        return dataprovider.consultarTodos();
+    }
+
     public void cadastrarLeito(Integer qtdLeitos, String alaEspecialidade) {
 
         List<Quarto> quartoList = quartoService.consutarTodosPorEspecialidade(alaEspecialidade);

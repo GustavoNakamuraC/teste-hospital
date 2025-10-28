@@ -56,4 +56,18 @@ public class LeitoDataProvider {
 
         return leitoOptional.map(LeitoMapper::entityParaDomain);
     }
+
+    public List<Leito> consultarTodos() {
+
+        List<LeitoEntity> leitoEntityList;
+
+        try {
+            leitoEntityList = repository.findAll();
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar todos os leitos.");
+        }
+
+        return leitoEntityList.stream().map(LeitoMapper::entityParaDomain).toList();
+    }
+
 }

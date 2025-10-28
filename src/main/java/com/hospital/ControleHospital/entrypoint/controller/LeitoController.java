@@ -1,7 +1,6 @@
 package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.LeitoService;
-import com.hospital.ControleHospital.domain.Leito;
 import com.hospital.ControleHospital.entrypoint.dto.LeitoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoRequestDto;
@@ -19,6 +18,15 @@ public class LeitoController {
 
     @Autowired
     private LeitoService service;
+
+    @GetMapping
+    public ResponseEntity<List<LeitoDto>> consultarTodosLeitos() {
+
+        List<LeitoDto> todosLeitos = service.consultarTodosLeitos().stream()
+                .map(LeitoMapper::domainParaDto).toList();
+
+        return ResponseEntity.ok(todosLeitos);
+    }
 
     @GetMapping("/{especialidade}/livre")
     public ResponseEntity<List<LeitoDto>> consultarLeitosLivresPorEspecialidade(@PathVariable String especialidade) {
