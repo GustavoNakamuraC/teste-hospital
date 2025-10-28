@@ -10,6 +10,7 @@ public class AlaEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String especialidade;
+
     @ManyToOne
     @JoinColumn(name = "hospital_id")
     private HospitalEntity hospital;

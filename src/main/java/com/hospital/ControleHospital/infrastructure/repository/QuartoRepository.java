@@ -4,6 +4,9 @@ import com.hospital.ControleHospital.infrastructure.entity.QuartoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
-public interface QuartoRepository extends JpaRepository<QuartoEntity,Integer> {
+public interface QuartoRepository extends JpaRepository<QuartoEntity,Long> {
+    List<QuartoEntity> findAllByAlaEspecialidade(String alaEspecialidade);
 }

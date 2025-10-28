@@ -45,4 +45,14 @@ public class QuartoEntity {
     public AlaEntity getAla() {
         return ala;
     }
+
+    @Override
+    public String toString() {
+        return "QuartoEntity{" +
+                "id=" + id +
+                ", codigo='" + codigo + '\'' +
+                ", status=" + status +
+                ", ala=" + ala +
+                '}';
+    }
 }

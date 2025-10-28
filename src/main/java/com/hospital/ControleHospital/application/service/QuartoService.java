@@ -7,6 +7,8 @@ import com.hospital.ControleHospital.infrastructure.dataprovider.QuartoDataProvi
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class QuartoService {
 
@@ -14,7 +16,6 @@ public class QuartoService {
     private QuartoDataProvider dataProvider;
 
     public void cadastrarQuarto(Integer qtdQuartos, Ala ala){
-
         Quarto novoQuarto = new Quarto(
                 null,
                 null,
@@ -28,6 +29,10 @@ public class QuartoService {
 
             dataProvider.salvar(novoQuarto);
         }
+    }
+
+    public List<Quarto> consutarTodosPorEspecialidade(String alaEspecialidade){
+        return dataProvider.consultarTodosPorEspecialidade(alaEspecialidade);
     }
 
 }

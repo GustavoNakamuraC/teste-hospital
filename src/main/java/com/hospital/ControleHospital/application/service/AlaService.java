@@ -18,6 +18,9 @@ public class AlaService {
     @Autowired
     private QuartoService quartoService;
 
+    @Autowired
+    private LeitoService leitoService;
+
     public Ala cadastrarAla(Ala novaAla, Integer qtdQuartos, Integer qtdLeitos) {
 
         Hospital hospital = hospitalService.consultarHospitalPorId(novaAla.getHospital().getId());
@@ -25,11 +28,9 @@ public class AlaService {
 
         Ala alaSalva = dataProvider.salvar(novaAla);
 
-        // Cadastrar quartos
         quartoService.cadastrarQuarto(qtdQuartos, alaSalva);
+        leitoService.cadastrarLeito(qtdLeitos, alaSalva.getEspecialidade());
 
-        // Cadastrar leitos (ver se não é dentro de quartos)
-        System.out.println(qtdLeitos);
 
         return alaSalva;
     }

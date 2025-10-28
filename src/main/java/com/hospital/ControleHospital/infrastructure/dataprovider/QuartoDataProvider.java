@@ -8,6 +8,8 @@ import com.hospital.ControleHospital.mapper.QuartoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class QuartoDataProvider {
 
@@ -22,5 +24,15 @@ public class QuartoDataProvider {
             throw new DataProviderException("Erro ao salvar quarto");
         }
         return QuartoMapper.entityParaDomain(quartoEntity);
+    }
+
+    public List<Quarto> consultarTodosPorEspecialidade(String alaEspecialidade){
+        List<QuartoEntity> quartoEntityList;
+        try {
+            quartoEntityList = repository.findAllByAlaEspecialidade(alaEspecialidade);
+        } catch (Exception e){
+            throw new DataProviderException("Erro ao consultar quartos por especialidade");
+        }
+        return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();
     }
 }

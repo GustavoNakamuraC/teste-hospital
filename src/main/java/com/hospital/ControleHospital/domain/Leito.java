@@ -3,9 +3,18 @@ package com.hospital.ControleHospital.domain;
 public class Leito {
     private Long id;
     private String codigo;
-    private String status;
+    private Status status;
     private Quarto quarto;
     private Paciente paciente;
+
+    public Leito(Long id, String codigo, Status status, Quarto quarto, Paciente paciente) {
+        this.id = id;
+        this.codigo = codigo;
+        this.status = status;
+        this.quarto = quarto;
+        this.paciente = paciente;
+    }
+
 
     public Long getId() {
         return id;
@@ -23,11 +32,11 @@ public class Leito {
         this.codigo = codigo;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 
