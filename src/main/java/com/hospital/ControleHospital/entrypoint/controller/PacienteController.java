@@ -3,7 +3,6 @@ package com.hospital.ControleHospital.entrypoint.controller;
 import com.hospital.ControleHospital.application.service.PacienteService;
 import com.hospital.ControleHospital.entrypoint.dto.PacienteDto;
 import com.hospital.ControleHospital.mapper.PacienteMapper;
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,6 +20,7 @@ public class PacienteController {
 
     @PostMapping
     public ResponseEntity<PacienteDto> cadastrar(@RequestBody PacienteDto novoPacienteDto) {
+
         PacienteDto pacienteDto = PacienteMapper.domainParaDto(
                 service.cadastrarPaciente(PacienteMapper.dtoParaDomain(novoPacienteDto))
         );

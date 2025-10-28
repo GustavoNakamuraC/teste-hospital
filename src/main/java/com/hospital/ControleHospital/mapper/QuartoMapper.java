@@ -24,7 +24,6 @@ public class QuartoMapper {
         );
     }
 
-
     public static QuartoEntity domainParaEntity(Quarto domain) {
         return new QuartoEntity(
                 domain.getId(),

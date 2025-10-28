@@ -7,15 +7,15 @@ public class LeitoDto {
     private Long id;
     private String codigo;
     private Status status;
-    private QuartoDto quartoDto;
-    private PacienteDto pacienteDto;
+    private QuartoDto quarto;
+    private PacienteDto paciente;
 
-    public LeitoDto(Long id, String codigo, Status status, QuartoDto quartoDto, PacienteDto pacienteDto) {
+    public LeitoDto(Long id, String codigo, Status status, QuartoDto quarto, PacienteDto paciente) {
         this.id = id;
         this.codigo = codigo;
         this.status = status;
-        this.quartoDto = quartoDto;
-        this.pacienteDto = pacienteDto;
+        this.quarto = quarto;
+        this.paciente = paciente;
     }
 
 
@@ -31,12 +31,12 @@ public class LeitoDto {
         return status;
     }
 
-    public QuartoDto getQuartoDto() {
-        return quartoDto;
+    public QuartoDto getQuarto() {
+        return quarto;
     }
 
-    public PacienteDto getPacienteDto() {
-        return pacienteDto;
+    public PacienteDto getPaciente() {
+        return paciente;
     }
 
     @Override
@@ -45,8 +45,8 @@ public class LeitoDto {
                 "id=" + id +
                 ", codigo='" + codigo + '\'' +
                 ", status=" + status +
-                ", quartoDto=" + quartoDto +
-                ", pacienteDto=" + pacienteDto +
+                ", quarto=" + quarto +
+                ", paciente=" + paciente +
                 '}';
     }
 }

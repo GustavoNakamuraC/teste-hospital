@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.domain;
 
 public class Leito {
+
     private Long id;
     private String codigo;
     private Status status;
@@ -61,7 +62,7 @@ public class Leito {
         return "Leito{" +
                 "id=" + id +
                 ", codigo='" + codigo + '\'' +
-                ", status='" + status + '\'' +
+                ", status=" + status +
                 ", quarto=" + quarto +
                 ", paciente=" + paciente +
                 '}';

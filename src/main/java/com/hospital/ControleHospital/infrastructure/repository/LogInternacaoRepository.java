@@ -8,5 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface LogInternacaoRepository extends JpaRepository<LogInternacaoEntity, Long> {
+
     Optional<LogInternacaoEntity> findByPacienteId(Long idPaciente);
 }

@@ -17,22 +17,28 @@ public class LogInternacaoDataProvider {
     private LogInternacaoRepository repository;
 
     public LogInternacao salvar(LogInternacao logInternacao) {
+
         LogInternacaoEntity logInternacaoEntity = LogInternacaoMapper.domainParaEntity(logInternacao);
+
         try {
             logInternacaoEntity = repository.save(logInternacaoEntity);
         } catch (Exception e) {
             throw new DataProviderException("Erro ao salvar Log de Internação");
         }
+
         return LogInternacaoMapper.entityParaDomain(logInternacaoEntity);
     }
 
     public Optional<LogInternacao> consultarPorPacienteId(Long idPaciente) {
+
         Optional<LogInternacaoEntity> logInternacaoOptional;
+
         try {
             logInternacaoOptional = repository.findByPacienteId(idPaciente);
         } catch (Exception e) {
             throw new DataProviderException("Erro ao consultar leito ocupado por paciente.");
         }
+
         return logInternacaoOptional.map(LogInternacaoMapper::entityParaDomain);
     }
 }

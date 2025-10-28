@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.entrypoint.dto;
 
 public class PacienteDto {
+
     private Long id;
     private String nome;
 

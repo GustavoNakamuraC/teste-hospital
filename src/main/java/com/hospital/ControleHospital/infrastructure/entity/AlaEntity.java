@@ -29,24 +29,12 @@ public class AlaEntity {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getEspecialidade() {
         return especialidade;
     }
 
-    public void setEspecialidade(String especialidade) {
-        this.especialidade = especialidade;
-    }
-
     public HospitalEntity getHospital() {
         return hospital;
-    }
-
-    public void setHospital(HospitalEntity hospital) {
-        this.hospital = hospital;
     }
 
     @Override

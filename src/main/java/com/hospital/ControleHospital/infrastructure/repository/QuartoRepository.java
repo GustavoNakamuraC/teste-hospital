@@ -8,5 +8,6 @@ import java.util.List;
 
 @Repository
 public interface QuartoRepository extends JpaRepository<QuartoEntity,Long> {
+
     List<QuartoEntity> findAllByAlaEspecialidade(String alaEspecialidade);
 }

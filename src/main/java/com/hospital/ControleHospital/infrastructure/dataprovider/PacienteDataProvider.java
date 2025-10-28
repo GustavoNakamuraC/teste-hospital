@@ -8,7 +8,6 @@ import com.hospital.ControleHospital.mapper.PacienteMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -18,22 +17,28 @@ public class PacienteDataProvider {
     private PacienteRepository repository;
 
     public Paciente salvar(Paciente paciente){
+
         PacienteEntity pacienteEntity = PacienteMapper.domainParaEntity(paciente);
+
         try {
             pacienteEntity = repository.save(pacienteEntity);
         } catch (Exception e) {
             throw new DataProviderException("Erro ao salvar Paciente");
         }
+
         return PacienteMapper.entityParaDomain(pacienteEntity);
     }
 
     public Optional<Paciente> consultarPorId(Long id) {
+
         Optional<PacienteEntity> optionalPacienteEntity;
+
         try {
             optionalPacienteEntity = repository.findById(id);
         } catch (Exception e) {
             throw new DataProviderException("Erro ao consultar Paciente");
         }
+
         return optionalPacienteEntity.map(PacienteMapper::entityParaDomain);
     }
 }

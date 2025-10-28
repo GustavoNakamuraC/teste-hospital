@@ -17,6 +17,7 @@ public class HospitalDataProvider {
     private HospitalRepository repository;
 
     public Hospital salvar(Hospital hospital) {
+
         HospitalEntity hospitalEntity = HospitalMapper.domainParaEntity(hospital);
 
         try {
@@ -30,6 +31,7 @@ public class HospitalDataProvider {
     }
 
     public Optional<Hospital> consultarPorId(Long id) {
+
         Optional<HospitalEntity> hospitalEntity;
 
         try {

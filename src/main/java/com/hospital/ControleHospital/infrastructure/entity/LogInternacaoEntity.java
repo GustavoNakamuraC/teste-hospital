@@ -1,11 +1,7 @@
 package com.hospital.ControleHospital.infrastructure.entity;
 
-import com.hospital.ControleHospital.domain.Leito;
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity(name = "LogInternacao")
 @Table(name = "logs_internacao")
@@ -15,13 +11,13 @@ public class LogInternacaoEntity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "leito_id")
-    private List<LeitoEntity> leito;
+    private LeitoEntity leito;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "paciente_id")
-    private List<PacienteEntity> paciente;
+    private PacienteEntity paciente;
 
     private LocalDate dataInternamento;
     private LocalDate dataAlta;
@@ -29,7 +25,7 @@ public class LogInternacaoEntity {
     public LogInternacaoEntity() {
     }
 
-    public LogInternacaoEntity(Long id, List<LeitoEntity> leito, List<PacienteEntity> paciente, LocalDate dataInternamento, LocalDate dataAlta) {
+    public LogInternacaoEntity(Long id, LeitoEntity leito, PacienteEntity paciente, LocalDate dataInternamento, LocalDate dataAlta) {
         this.id = id;
         this.leito = leito;
         this.paciente = paciente;
@@ -42,11 +38,11 @@ public class LogInternacaoEntity {
         return id;
     }
 
-    public List<LeitoEntity> getLeito() {
+    public LeitoEntity getLeito() {
         return leito;
     }
 
-    public List<PacienteEntity> getPaciente() {
+    public PacienteEntity getPaciente() {
         return paciente;
     }
 

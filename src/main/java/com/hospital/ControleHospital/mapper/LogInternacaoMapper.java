@@ -9,8 +9,8 @@ public class LogInternacaoMapper {
     public static LogInternacao dtoParaDomain(LogInternacaoDto dto) {
         return new LogInternacao(
                 dto.getId(),
-                dto.getLeitoDto().stream().map(LeitoMapper::dtoParaDomain).toList(),
-                dto.getPacienteDto().stream().map(PacienteMapper::dtoParaDomain).toList(),
+                LeitoMapper.dtoParaDomain(dto.getLeito()),
+                PacienteMapper.dtoParaDomain(dto.getPaciente()),
                 dto.getDataInternamento(),
                 dto.getDataAlta()
         );
@@ -19,8 +19,8 @@ public class LogInternacaoMapper {
     public static LogInternacaoDto domainParaDto(LogInternacao domain) {
         return new LogInternacaoDto(
                 domain.getId(),
-                domain.getLeito().stream().map(LeitoMapper::domainParaDto).toList(),
-                domain.getPaciente().stream().map(PacienteMapper::domainParaDto).toList(),
+                LeitoMapper.domainParaDto(domain.getLeito()),
+                PacienteMapper.domainParaDto(domain.getPaciente()),
                 domain.getDataInternamento(),
                 domain.getDataAlta()
         );
@@ -29,8 +29,8 @@ public class LogInternacaoMapper {
     public static LogInternacaoEntity domainParaEntity(LogInternacao domain) {
         return new LogInternacaoEntity(
                 domain.getId(),
-                domain.getLeito().stream().map(LeitoMapper::domainParaEntity).toList(),
-                domain.getPaciente().stream().map(PacienteMapper::domainParaEntity).toList(),
+                LeitoMapper.domainParaEntity(domain.getLeito()),
+                PacienteMapper.domainParaEntity(domain.getPaciente()),
                 domain.getDataInternamento(),
                 domain.getDataAlta()
         );
@@ -39,8 +39,8 @@ public class LogInternacaoMapper {
     public static LogInternacao entityParaDomain(LogInternacaoEntity entity) {
         return new LogInternacao(
                 entity.getId(),
-                entity.getLeito().stream().map(LeitoMapper::entityParaDomain).toList(),
-                entity.getPaciente().stream().map(PacienteMapper::entityParaDomain).toList(),
+                LeitoMapper.entityParaDomain(entity.getLeito()),
+                PacienteMapper.entityParaDomain(entity.getPaciente()),
                 entity.getDataInternamento(),
                 entity.getDataAlta()
         );

@@ -1,0 +1,31 @@
+package com.hospital.ControleHospital.application.service;
+
+import com.hospital.ControleHospital.application.exception.LogInternacaoNaoEncontradoException;
+import com.hospital.ControleHospital.domain.LogInternacao;
+import com.hospital.ControleHospital.infrastructure.dataprovider.LogInternacaoDataProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class LogInternacaoService {
+
+    @Autowired
+    private LogInternacaoDataProvider dataprovider;
+
+    public LogInternacao cadastrarLog(LogInternacao novoLogInternacao) {
+        return dataprovider.salvar(novoLogInternacao);
+    }
+
+    public LogInternacao consultarLogPorPacienteId(Long idPaciente) {
+
+        Optional<LogInternacao> logOptional = dataprovider.consultarPorPacienteId(idPaciente);
+
+        if (logOptional.isEmpty()) {
+            throw new LogInternacaoNaoEncontradoException("Log de internacao não encontrado por paciente");
+        }
+
+        return logOptional.get();
+    }
+}

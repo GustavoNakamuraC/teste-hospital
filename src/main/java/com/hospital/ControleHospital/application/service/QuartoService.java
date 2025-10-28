@@ -16,6 +16,7 @@ public class QuartoService {
     private QuartoDataProvider dataProvider;
 
     public void cadastrarQuarto(Integer qtdQuartos, Ala ala){
+
         Quarto novoQuarto = new Quarto(
                 null,
                 null,

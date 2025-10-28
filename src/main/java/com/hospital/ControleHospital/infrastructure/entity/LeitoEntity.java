@@ -39,48 +39,28 @@ public class LeitoEntity {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getCodigo() {
         return codigo;
-    }
-
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
     }
 
     public Status getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
     public QuartoEntity getQuarto() {
         return quarto;
-    }
-
-    public void setQuarto(QuartoEntity quarto) {
-        this.quarto = quarto;
     }
 
     public PacienteEntity getPaciente() {
         return paciente;
     }
 
-    public void setPaciente(PacienteEntity paciente) {
-        this.paciente = paciente;
-    }
-
     @Override
     public String toString() {
-        return "Leito{" +
+        return "LeitoEntity{" +
                 "id=" + id +
                 ", codigo='" + codigo + '\'' +
-                ", status='" + status + '\'' +
+                ", status=" + status +
                 ", quarto=" + quarto +
                 ", paciente=" + paciente +
                 '}';

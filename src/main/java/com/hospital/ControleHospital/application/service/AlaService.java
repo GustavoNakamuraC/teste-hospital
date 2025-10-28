@@ -23,14 +23,13 @@ public class AlaService {
 
     public Ala cadastrarAla(Ala novaAla, Integer qtdQuartos, Integer qtdLeitos) {
 
-        Hospital hospital = hospitalService.consultarHospitalPorId(novaAla.getHospital().getId());
-        novaAla.setHospital(hospital);
+        Hospital hospitalConsultado = hospitalService.consultarHospitalPorId(novaAla.getHospital().getId());
+        novaAla.setHospital(hospitalConsultado);
 
         Ala alaSalva = dataProvider.salvar(novaAla);
 
         quartoService.cadastrarQuarto(qtdQuartos, alaSalva);
         leitoService.cadastrarLeito(qtdLeitos, alaSalva.getEspecialidade());
-
 
         return alaSalva;
     }

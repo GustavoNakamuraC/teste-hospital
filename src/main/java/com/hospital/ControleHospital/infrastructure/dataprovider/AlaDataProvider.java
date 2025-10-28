@@ -15,6 +15,7 @@ public class AlaDataProvider {
     private AlaRepository repository;
 
     public Ala salvar(Ala novaAla) {
+
         AlaEntity alaEntity = AlaMapper.domainParaEntity(novaAla);
 
         try {

@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 @Entity(name = "Paciente")
 @Table(name = "pacientes")
 public class PacienteEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

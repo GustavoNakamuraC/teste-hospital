@@ -52,7 +52,7 @@ public class Quarto {
         return "Quarto{" +
                 "id=" + id +
                 ", codigo='" + codigo + '\'' +
-                ", status='" + status + '\'' +
+                ", status=" + status +
                 ", ala=" + ala +
                 '}';
     }

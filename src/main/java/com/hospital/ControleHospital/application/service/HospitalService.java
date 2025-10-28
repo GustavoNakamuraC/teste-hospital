@@ -19,12 +19,13 @@ public class HospitalService {
     }
 
     public Hospital consultarHospitalPorId(Long id) {
-        Optional<Hospital> hospital = dataProvider.consultarPorId(id);
 
-        if(hospital.isEmpty()){
+        Optional<Hospital> hospitalConsultado = dataProvider.consultarPorId(id);
+
+        if(hospitalConsultado.isEmpty()){
             throw new HospitalNaoEncontradoException("Hospital não encontrado");
         }
 
-        return hospital.get();
+        return hospitalConsultado.get();
     }
 }

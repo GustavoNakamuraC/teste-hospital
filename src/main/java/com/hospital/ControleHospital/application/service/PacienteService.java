@@ -19,6 +19,7 @@ public class PacienteService {
     }
 
     public Paciente consultarPorId(Long id) {
+
         Optional<Paciente> optionalPaciente = dataProvider.consultarPorId(id);
 
         if(optionalPaciente.isEmpty()) {

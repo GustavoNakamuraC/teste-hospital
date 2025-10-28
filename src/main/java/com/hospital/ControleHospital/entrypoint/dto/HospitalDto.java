@@ -28,7 +28,7 @@ public class HospitalDto {
 
     @Override
     public String toString() {
-        return "Hospital{" +
+        return "HospitalDto{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 '}';

@@ -11,8 +11,8 @@ public class LeitoMapper {
                 dto.getId(),
                 dto.getCodigo(),
                 dto.getStatus(),
-                QuartoMapper.dtoParaDomain(dto.getQuartoDto()),
-                dto.getPacienteDto() != null ? PacienteMapper.dtoParaDomain(dto.getPacienteDto()) : null
+                QuartoMapper.dtoParaDomain(dto.getQuarto()),
+                dto.getPaciente() != null ? PacienteMapper.dtoParaDomain(dto.getPaciente()) : null
         );
     }
 

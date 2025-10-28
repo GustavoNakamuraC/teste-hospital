@@ -2,10 +2,8 @@ package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.HospitalService;
 import com.hospital.ControleHospital.entrypoint.dto.HospitalDto;
-import com.hospital.ControleHospital.entrypoint.dto.ResponseDto;
 import com.hospital.ControleHospital.mapper.HospitalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,15 +16,14 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class HospitalController {
 
     @Autowired
-    private HospitalService hospitalService;
+    private HospitalService service;
 
     @PostMapping
     public ResponseEntity<HospitalDto> cadastrar(@RequestBody HospitalDto novoHospitalDto) {
 
         HospitalDto hospitalDto = HospitalMapper.domainParaDto(
-                hospitalService.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))
+                service.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))
         );
-//        ResponseDto<HospitalDto> responseDto = new ResponseDto<>(hospitalDto);
 
         return ResponseEntity.created(
                 UriComponentsBuilder

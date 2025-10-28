@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.entrypoint.dto;
 
 public class LogInternacaoRequestDto {
+
     private Long idPaciente;
     private String alaEspecialidade;
 
@@ -9,11 +10,20 @@ public class LogInternacaoRequestDto {
         this.alaEspecialidade = alaEspecialidade;
     }
 
+
     public Long getIdPaciente() {
         return idPaciente;
     }
 
     public String getAlaEspecialidade() {
         return alaEspecialidade;
+    }
+
+    @Override
+    public String toString() {
+        return "LogInternacaoRequestDto{" +
+                "idPaciente=" + idPaciente +
+                ", alaEspecialidade='" + alaEspecialidade + '\'' +
+                '}';
     }
 }

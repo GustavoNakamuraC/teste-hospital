@@ -14,13 +14,6 @@ public class AlaRequestDto {
         this.qtdLeitos = qtdLeitos;
     }
 
-    public Integer getQtdQuartos() {
-        return qtdQuartos;
-    }
-
-    public Integer getQtdLeitos() {
-        return qtdLeitos;
-    }
 
     public String getEspecialidade() {
         return especialidade;
@@ -28,6 +21,14 @@ public class AlaRequestDto {
 
     public HospitalDto getHospital() {
         return hospital;
+    }
+
+    public Integer getQtdQuartos() {
+        return qtdQuartos;
+    }
+
+    public Integer getQtdLeitos() {
+        return qtdLeitos;
     }
 
     @Override

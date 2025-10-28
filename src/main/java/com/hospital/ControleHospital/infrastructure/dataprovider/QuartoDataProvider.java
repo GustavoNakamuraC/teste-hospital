@@ -17,22 +17,28 @@ public class QuartoDataProvider {
     private QuartoRepository repository;
 
     public Quarto salvar(Quarto quarto){
+
         QuartoEntity quartoEntity = QuartoMapper.domainParaEntity(quarto);
+
         try {
             quartoEntity = repository.save(quartoEntity);
         } catch (Exception e){
             throw new DataProviderException("Erro ao salvar quarto");
         }
+
         return QuartoMapper.entityParaDomain(quartoEntity);
     }
 
     public List<Quarto> consultarTodosPorEspecialidade(String alaEspecialidade){
+
         List<QuartoEntity> quartoEntityList;
+
         try {
             quartoEntityList = repository.findAllByAlaEspecialidade(alaEspecialidade);
         } catch (Exception e){
             throw new DataProviderException("Erro ao consultar quartos por especialidade");
         }
+
         return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();
     }
 }
