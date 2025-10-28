@@ -22,7 +22,6 @@ public class HospitalService {
         Optional<Hospital> hospital = dataProvider.consultarPorId(id);
 
         if(hospital.isEmpty()){
-            System.out.println();
             throw new HospitalNaoEncontradoException("Hospital não encontrado");
         }
 

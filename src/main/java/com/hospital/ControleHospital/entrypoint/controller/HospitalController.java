@@ -20,16 +20,12 @@ public class HospitalController {
     @Autowired
     private HospitalService hospitalService;
 
-    @PostMapping(
-            consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping
     public ResponseEntity<HospitalDto> cadastrar(@RequestBody HospitalDto novoHospitalDto) {
 
         HospitalDto hospitalDto = HospitalMapper.domainParaDto(
                 hospitalService.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))
         );
-
-        System.out.println(hospitalDto);
 //        ResponseDto<HospitalDto> responseDto = new ResponseDto<>(hospitalDto);
 
         return ResponseEntity.created(

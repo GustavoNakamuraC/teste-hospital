@@ -1,9 +1,25 @@
 package com.hospital.ControleHospital.mapper;
 
 import com.hospital.ControleHospital.domain.Paciente;
+import com.hospital.ControleHospital.entrypoint.dto.PacienteDto;
 import com.hospital.ControleHospital.infrastructure.entity.PacienteEntity;
 
 public class PacienteMapper {
+
+    public  static Paciente dtoParaDomain(PacienteDto dto) {
+        return new Paciente(
+                dto.getId(),
+                dto.getNome()
+        );
+    }
+
+    public static PacienteDto domainParaDto(Paciente domain) {
+        return new PacienteDto(
+                domain.getId(),
+                domain.getNome()
+        );
+    }
+
     public static PacienteEntity domainParaEntity(Paciente domain) {
         return new PacienteEntity(
                 domain.getId(),
