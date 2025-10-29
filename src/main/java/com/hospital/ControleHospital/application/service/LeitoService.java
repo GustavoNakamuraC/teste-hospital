@@ -58,6 +58,7 @@ public class LeitoService {
 
     public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente) {
 
+        logInternacaoService.consultarPacienteInternado(idPaciente);
         List<Leito> leitosDisponiveis = consultarLeitosLivresPorEspecialidade(alaEspecialidade);
 
         if (leitosDisponiveis.isEmpty()){

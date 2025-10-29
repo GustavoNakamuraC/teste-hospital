@@ -1,18 +1,21 @@
 package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.RelatorioService;
+import com.hospital.ControleHospital.entrypoint.dto.relatorio.HistoricoPacienteResponseDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.PacienteLocalInternadoResponseDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoEspecialidadeResponseDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoPacienteResponseDto;
+import com.hospital.ControleHospital.mapper.HistoricoPacienteResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.PacienteLocalInternadoResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoEspecialidadeResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoPacienteResponseMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/relatorios")
@@ -49,5 +52,20 @@ public class RelatorioController {
         );
 
         return ResponseEntity.ok(localPaciente);
+    }
+
+    @GetMapping("/historico/paciente/{idPaciente}")
+    public ResponseEntity<Page<HistoricoPacienteResponseDto>> consultarHistoricoPaciente(
+            @PathVariable Long idPaciente,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "dataInternamento") String sort) {
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sort).ascending());
+
+        Page<HistoricoPacienteResponseDto> historicoPage = service.consultarHistoricoPaciente(idPaciente, pageable)
+                .map(HistoricoPacienteResponseMapper::domainParaDto);
+
+        return ResponseEntity.ok(historicoPage);
     }
 }

@@ -8,6 +8,7 @@ import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -41,5 +42,19 @@ public class LogInternacaoDataProvider {
 
         return logInternacaoOptional.map(LogInternacaoMapper::entityParaDomain);
     }
+
+    public List<LogInternacao> consultarTodosLogsPorPaciente(Long idPaciente) {
+
+        List<LogInternacaoEntity> logInternacao;
+
+        try {
+            logInternacao = repository.findAllByPacienteId(idPaciente);
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar todos logs por paciente.");
+        }
+
+        return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
+    }
+
 }
 

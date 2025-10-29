@@ -1,11 +1,13 @@
 package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.application.exception.LogInternacaoNaoEncontradoException;
+import com.hospital.ControleHospital.application.exception.PacienteInternadoException;
 import com.hospital.ControleHospital.domain.LogInternacao;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LogInternacaoDataProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -27,5 +29,17 @@ public class LogInternacaoService {
         }
 
         return logOptional.get();
+    }
+
+    public void consultarPacienteInternado(Long idPaciente) {
+        Optional<LogInternacao> pacienteInternado = dataprovider.consultarPorPacienteIdSemAlta(idPaciente);
+
+        if (pacienteInternado.isPresent()) {
+            throw new PacienteInternadoException("Paciente já está internado");
+        }
+    }
+
+    public List<LogInternacao> consultarTodosLogsPorPaciente(Long idPaciente) {
+        return dataprovider.consultarTodosLogsPorPaciente(idPaciente);
     }
 }
