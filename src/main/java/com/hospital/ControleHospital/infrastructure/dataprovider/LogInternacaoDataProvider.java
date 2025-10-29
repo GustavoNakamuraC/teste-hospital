@@ -56,5 +56,17 @@ public class LogInternacaoDataProvider {
         return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
     }
 
+    public List<LogInternacao> consultarTodosLogsPorLeito(Long idLeito) {
+
+        List<LogInternacaoEntity> logInternacao;
+
+        try {
+            logInternacao = repository.findAllByLeitoId(idLeito);
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar todos logs por leito.");
+        }
+
+        return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
+    }
 }
 

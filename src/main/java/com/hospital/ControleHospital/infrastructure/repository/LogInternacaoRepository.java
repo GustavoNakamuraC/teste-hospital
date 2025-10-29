@@ -14,4 +14,6 @@ public interface LogInternacaoRepository extends JpaRepository<LogInternacaoEnti
     Optional<LogInternacaoEntity> findByPacienteIdAndDataAltaIsNull(Long idPaciente);
 
     List<LogInternacaoEntity> findAllByPacienteId(Long idPaciente);
+
+    List<LogInternacaoEntity> findAllByLeitoId(Long idLeito);
 }

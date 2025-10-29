@@ -5,6 +5,7 @@ import com.hospital.ControleHospital.domain.relatorio.HistoricoPacienteResponse;
 import com.hospital.ControleHospital.domain.relatorio.PacienteLocalInternadoResponse;
 import com.hospital.ControleHospital.domain.relatorio.QuartoEspecialidadeResponse;
 import com.hospital.ControleHospital.domain.relatorio.QuartoPacienteResponse;
+import org.apache.logging.log4j.simple.internal.SimpleProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -85,4 +86,6 @@ public class RelatorioService {
         return new PageImpl<>(historicoPacienteList, pageable, historicoPacienteList.size());
 
     }
+
+
 }

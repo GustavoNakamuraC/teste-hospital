@@ -42,4 +42,8 @@ public class LogInternacaoService {
     public List<LogInternacao> consultarTodosLogsPorPaciente(Long idPaciente) {
         return dataprovider.consultarTodosLogsPorPaciente(idPaciente);
     }
+
+    public List<LogInternacao> consultarTodosLogsPorLeito(Long idLeito) {
+        return dataprovider.consultarTodosLogsPorLeito(idLeito);
+    }
 }

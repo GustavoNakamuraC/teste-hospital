@@ -1,11 +1,10 @@
 package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.RelatorioService;
-import com.hospital.ControleHospital.entrypoint.dto.relatorio.HistoricoPacienteResponseDto;
-import com.hospital.ControleHospital.entrypoint.dto.relatorio.PacienteLocalInternadoResponseDto;
-import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoEspecialidadeResponseDto;
-import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoPacienteResponseDto;
+import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
+import com.hospital.ControleHospital.entrypoint.dto.relatorio.*;
 import com.hospital.ControleHospital.mapper.HistoricoPacienteResponseMapper;
+import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
 import com.hospital.ControleHospital.mapper.relatorio.PacienteLocalInternadoResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoEspecialidadeResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoPacienteResponseMapper;
@@ -16,6 +15,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/relatorios")
@@ -68,4 +70,6 @@ public class RelatorioController {
 
         return ResponseEntity.ok(historicoPage);
     }
+
+
 }
