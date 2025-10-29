@@ -2,7 +2,9 @@ package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.QuartoService;
 import com.hospital.ControleHospital.entrypoint.dto.QuartoDto;
+import com.hospital.ControleHospital.entrypoint.dto.QuartoPacienteResponseDto;
 import com.hospital.ControleHospital.mapper.QuartoMapper;
+import com.hospital.ControleHospital.mapper.QuartoPacienteResponseMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,11 +20,9 @@ public class QuartoController {
     private QuartoService service;
 
     @GetMapping("/paciente/{idPaciente}")
-    public ResponseEntity<QuartoDto> consultarQuartoPaciente(@PathVariable Long idPaciente) {
+    public ResponseEntity<QuartoPacienteResponseDto> consultarQuartoPaciente(@PathVariable Long idPaciente) {
 
-        QuartoDto quartoPaciente = QuartoMapper.domainParaDto(
-                service.consultarQuartoPorPaciente(idPaciente)
-        );
+        QuartoPacienteResponseDto quartoPaciente = QuartoPacienteResponseMapper.domainParaDto(service.consultarQuartoPorPaciente(idPaciente));
 
         return ResponseEntity.ok(quartoPaciente);
     }

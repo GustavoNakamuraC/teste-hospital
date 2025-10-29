@@ -38,16 +38,30 @@ public class QuartoService {
         }
     }
 
-    public Quarto consultarQuartoPorPaciente(Long idPaciente) {
+    public QuartoPacienteResponse consultarQuartoPorPaciente(Long idPaciente) {
 
-        pacienteService.consultarPorId(idPaciente);
+        Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
         Leito leitoConsultado = leitoService.consultarPorPacienteId(idPaciente);
 
-        return leitoConsultado.getQuarto();
+        return new QuartoPacienteResponse(
+                leitoConsultado.getQuarto(),
+                pacienteConsultado
+        );
+
     }
 
-    public List<Quarto> consutarTodosPorEspecialidade(String alaEspecialidade) {
+    public List<Quarto> consultarTodosPorEspecialidade(String alaEspecialidade) {
         return dataProvider.consultarTodosPorEspecialidade(alaEspecialidade);
+    }
+
+    public void ocuparQuarto(Quarto quarto) {
+        quarto.setStatus(Status.OCUPADO);
+        dataProvider.salvar(quarto);
+    }
+
+    public void liberarQuarto(Quarto quarto) {
+        quarto.setStatus(Status.LIBERADO);
+        dataProvider.salvar(quarto);
     }
 
 }

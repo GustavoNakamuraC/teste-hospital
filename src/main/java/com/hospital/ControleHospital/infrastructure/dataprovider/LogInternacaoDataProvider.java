@@ -29,12 +29,12 @@ public class LogInternacaoDataProvider {
         return LogInternacaoMapper.entityParaDomain(logInternacaoEntity);
     }
 
-    public Optional<LogInternacao> consultarPorPacienteId(Long idPaciente) {
+    public Optional<LogInternacao> consultarPorPacienteIdSemAlta(Long idPaciente) {
 
         Optional<LogInternacaoEntity> logInternacaoOptional;
 
         try {
-            logInternacaoOptional = repository.findByPacienteId(idPaciente);
+            logInternacaoOptional = repository.findByPacienteIdAndDataAltaIsNull(idPaciente);
         } catch (Exception e) {
             throw new DataProviderException("Erro ao consultar leito ocupado por paciente.");
         }

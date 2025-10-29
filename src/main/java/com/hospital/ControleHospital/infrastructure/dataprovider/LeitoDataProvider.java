@@ -70,4 +70,16 @@ public class LeitoDataProvider {
         return leitoEntityList.stream().map(LeitoMapper::entityParaDomain).toList();
     }
 
+    public List<Leito> consultarLeitosPorQuarto(Long idQuarto) {
+
+        List<LeitoEntity> leitoEntityList;
+
+        try {
+            leitoEntityList = repository.findAllByQuartoId(idQuarto);
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar leito por quarto.");
+        }
+
+        return leitoEntityList.stream().map(LeitoMapper::entityParaDomain).toList();
+    }
 }

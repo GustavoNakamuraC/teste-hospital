@@ -14,4 +14,6 @@ public interface LeitoRepository extends JpaRepository<LeitoEntity,Long> {
     List<LeitoEntity> findAllByStatusAndQuartoAlaEspecialidade(Status status, String alaEspecialidade);
 
     Optional<LeitoEntity> findByPacienteId(Long idPaciente);
+
+    List<LeitoEntity> findAllByQuartoId(Long idQuarto);
 }

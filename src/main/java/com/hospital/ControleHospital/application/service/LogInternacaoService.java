@@ -20,7 +20,7 @@ public class LogInternacaoService {
 
     public LogInternacao consultarLogPorPacienteId(Long idPaciente) {
 
-        Optional<LogInternacao> logOptional = dataprovider.consultarPorPacienteId(idPaciente);
+        Optional<LogInternacao> logOptional = dataprovider.consultarPorPacienteIdSemAlta(idPaciente);
 
         if (logOptional.isEmpty()) {
             throw new LogInternacaoNaoEncontradoException("Log de internacao não encontrado por paciente");

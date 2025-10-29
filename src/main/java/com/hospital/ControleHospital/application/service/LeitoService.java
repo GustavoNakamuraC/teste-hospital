@@ -34,7 +34,7 @@ public class LeitoService {
 
     public void cadastrarLeito(Integer qtdLeitos, String alaEspecialidade) {
 
-        List<Quarto> quartoList = quartoService.consutarTodosPorEspecialidade(alaEspecialidade);
+        List<Quarto> quartoList = quartoService.consultarTodosPorEspecialidade(alaEspecialidade);
 
         Leito novoLeito = new Leito(
                 null,
@@ -72,6 +72,14 @@ public class LeitoService {
 
         Leito leitoSalvo = dataprovider.salvar(leito);
 
+        Quarto quarto = leitoSalvo.getQuarto();
+        List<Leito> leitosQuarto = dataprovider.consultarLeitosPorQuarto(quarto.getId());
+
+        boolean todosOcupados = leitosQuarto.stream().allMatch(l -> l.getStatus().equals(Status.OCUPADO));
+        if (todosOcupados){
+            quartoService.ocuparQuarto(quarto);
+        }
+
         return logInternacaoService.cadastrarLog(
                 new LogInternacao(
                     null,
@@ -91,6 +99,9 @@ public class LeitoService {
         leitoOcupado.setPaciente(null);
 
         Leito leitoDesocupado = dataprovider.salvar(leitoOcupado);
+
+        Quarto quarto = leitoDesocupado.getQuarto();
+        quartoService.liberarQuarto(quarto);
 
         logInternadoSalvo.setLeito(leitoDesocupado);
         logInternadoSalvo.setDataAlta(LocalDate.now());
