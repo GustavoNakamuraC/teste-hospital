@@ -1,20 +1,20 @@
 package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.application.exception.LeitoNaoEncontradoException;
-import com.hospital.ControleHospital.application.exception.LeitosIndisponiveisException;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LeitoDataProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class LeitoService {
+
+    private static final Logger log = LoggerFactory.getLogger(LeitoService.class);
 
     @Autowired
     private LeitoDataProvider dataprovider;
@@ -22,17 +22,8 @@ public class LeitoService {
     @Autowired
     private QuartoService quartoService;
 
-    @Autowired
-    private PacienteService pacienteService;
-
-    @Autowired
-    private LogInternacaoService logInternacaoService;
-
-    public List<Leito> consultarTodosLeitos() {
-        return dataprovider.consultarTodos();
-    }
-
     public void cadastrarLeito(Integer qtdLeitos, String alaEspecialidade) {
+        log.info("Cadastrando Leito. Quantidade: {}, Especialidade: {}", qtdLeitos,alaEspecialidade);
 
         List<Quarto> quartoList = quartoService.consultarTodosPorEspecialidade(alaEspecialidade);
 
@@ -51,76 +42,73 @@ public class LeitoService {
                 novoLeito.setCodigo(codigo);
                 novoLeito.setQuarto(quarto);
 
-                dataprovider.salvar(novoLeito);
+                Leito leitoSalvo = dataprovider.salvar(novoLeito);
+                log.info("Leito cadastrado com sucesso! Leito: {}", leitoSalvo);
             }
         });
     }
 
-    public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente) {
+    public Leito consultarLeitoPorPacienteId(Long idPaciente) {
+        log.info("Consultando leito por paciente. Id do paciente: {}", idPaciente);
 
-        logInternacaoService.consultarPacienteInternado(idPaciente);
-        List<Leito> leitosDisponiveis = consultarLeitosLivresPorEspecialidade(alaEspecialidade);
-
-        if (leitosDisponiveis.isEmpty()){
-            throw new LeitosIndisponiveisException("Nenhum leito disponível para a especialidade " + alaEspecialidade + " no momento.");
-        }
-
-        Leito leito = leitosDisponiveis.getFirst();
-
-        Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
-        leito.setPaciente(pacienteConsultado);
-        leito.setStatus(Status.OCUPADO);
-
-        Leito leitoSalvo = dataprovider.salvar(leito);
-
-        Quarto quarto = leitoSalvo.getQuarto();
-        List<Leito> leitosQuarto = dataprovider.consultarLeitosPorQuarto(quarto.getId());
-
-        boolean todosOcupados = leitosQuarto.stream().allMatch(l -> l.getStatus().equals(Status.OCUPADO));
-        if (todosOcupados){
-            quartoService.ocuparQuarto(quarto);
-        }
-
-        return logInternacaoService.cadastrarLog(
-                new LogInternacao(
-                    null,
-                    leitoSalvo,
-                    pacienteConsultado,
-                    LocalDateTime.now(),
-                    null
-        ));
-    }
-
-    public LogInternacao darAltaPaciente(Long idPaciente) {
-
-        LogInternacao logInternadoSalvo = logInternacaoService.consultarLogPorPacienteId(idPaciente);
-
-        Leito leitoOcupado = logInternadoSalvo.getLeito();
-        leitoOcupado.setStatus(Status.LIBERADO);
-        leitoOcupado.setPaciente(null);
-
-        Leito leitoDesocupado = dataprovider.salvar(leitoOcupado);
-
-        Quarto quarto = leitoDesocupado.getQuarto();
-        quartoService.liberarQuarto(quarto);
-
-        logInternadoSalvo.setLeito(leitoDesocupado);
-        logInternadoSalvo.setDataAlta(LocalDateTime.now());
-
-        return logInternacaoService.cadastrarLog(logInternadoSalvo);
-    }
-
-    public List<Leito> consultarLeitosLivresPorEspecialidade(String alaEspecialidade) {
-        return dataprovider.consultarLivresPorEspecialidade(alaEspecialidade);
-    }
-
-    public Leito consultarPorPacienteId(Long idPaciente) {
         Optional<Leito> leitoOptional = dataprovider.consultarPorPacienteId(idPaciente);
 
         if (leitoOptional.isEmpty()) {
-            throw new LeitoNaoEncontradoException("Leito por id do paciente nao encontrado.");
+            throw new LeitoNaoEncontradoException("Leito nao encontrado por id do paciente.");
         }
 
+        log.info("Leito encontrado com sucesso! Leito: {}", leitoOptional.get());
         return leitoOptional.get();
+    }
+
+    public List<Leito> consultarTodosLeitos() {
+        log.info("Consultando todos leitos.");
+
+        List<Leito> todosLeitos = dataprovider.consultarTodos();
+
+        log.info("Leitos consultados com sucesso! Leitos: {}", todosLeitos);
+        return todosLeitos;
+    }
+
+    public List<Leito> consultarLeitosLivresPorEspecialidade(String alaEspecialidade) {
+        log.info("Consultando leitos por especialidade. Especialidade: {}", alaEspecialidade);
+
+        List<Leito> leitosEspecialidade = dataprovider.consultarTodosLivresPorEspecialidade(alaEspecialidade);
+
+        log.info("Leitos consultados com sucesso! Leitos: {}", leitosEspecialidade);
+        return leitosEspecialidade;
+    }
+
+    public List<Leito> consultarTodosLeitosPorQuartoId(Long idQuarto) {
+        log.info("Consultando leitos por quarto. Id do quarto: {}", idQuarto);
+
+        List<Leito> leitoList = dataprovider.consultarTodosPorQuartoId(idQuarto);
+
+        log.info("Leitos consultados: {}", leitoList);
+        return leitoList;
+    }
+
+    public Leito ocuparLeito(Leito leitoDesocupado, Paciente pacienteConsultado) {
+        log.info("Ocupando leito. Leito: {}", leitoDesocupado);
+
+        leitoDesocupado.setStatus(Status.OCUPADO);
+        leitoDesocupado.setPaciente(pacienteConsultado);
+
+        Leito leitoAtualizado = dataprovider.salvar(leitoDesocupado);
+
+        log.info("Leito atualizado: {}", leitoAtualizado);
+        return leitoAtualizado;
+    }
+
+    public Leito desocuparLeito(Leito leitoOcupado) {
+        log.info("Desocupando leito. Leito: {}", leitoOcupado);
+
+        leitoOcupado.setStatus(Status.LIBERADO);
+        leitoOcupado.setPaciente(null);
+
+        Leito leitoAtualizado = dataprovider.salvar(leitoOcupado);
+
+        log.info("Leito atualizado: {}", leitoAtualizado);
+        return leitoAtualizado;
     }
 }

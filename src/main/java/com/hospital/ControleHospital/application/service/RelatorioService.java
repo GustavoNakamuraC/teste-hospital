@@ -2,8 +2,6 @@ package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.domain.relatorio.*;
-import com.hospital.ControleHospital.entrypoint.dto.relatorio.PacienteInternadoResponseDto;
-import org.apache.logging.log4j.simple.internal.SimpleProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,7 +32,7 @@ public class RelatorioService {
     public QuartoPacienteResponse consultarQuartoPorPaciente(Long idPaciente) {
 
         Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
-        Leito leitoConsultado = leitoService.consultarPorPacienteId(idPaciente);
+        Leito leitoConsultado = leitoService.consultarLeitoPorPacienteId(idPaciente);
 
         return new QuartoPacienteResponse(
                 leitoConsultado.getQuarto(),

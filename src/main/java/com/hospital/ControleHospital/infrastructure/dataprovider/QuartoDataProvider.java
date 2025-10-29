@@ -6,6 +6,8 @@ import com.hospital.ControleHospital.infrastructure.entity.QuartoEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.QuartoRepository;
 import com.hospital.ControleHospital.mapper.QuartoMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +15,8 @@ import java.util.List;
 
 @Component
 public class QuartoDataProvider {
+
+    private static final Logger log = LoggerFactory.getLogger(QuartoDataProvider.class);
 
     @Autowired
     private QuartoRepository repository;
@@ -24,7 +28,8 @@ public class QuartoDataProvider {
         try {
             quartoEntity = repository.save(quartoEntity);
         } catch (Exception e){
-            throw new DataProviderException("Erro ao salvar quarto");
+            log.error("Erro ao salvar quarto: {}", e.getMessage());
+            throw new DataProviderException("Erro ao salvar quarto", e);
         }
 
         return QuartoMapper.entityParaDomain(quartoEntity);
@@ -37,20 +42,22 @@ public class QuartoDataProvider {
         try {
             quartoEntityList = repository.findAllByAlaEspecialidade(alaEspecialidade);
         } catch (Exception e){
-            throw new DataProviderException("Erro ao consultar quartos por especialidade");
+            log.error("Erro ao consultar quartos por especialidade: {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar quartos por especialidade", e);
         }
 
         return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();
     }
 
-    public List<Quarto> consultarTodosQuartosLiberados() {
+    public List<Quarto> consultarTodosLiberados() {
 
         List<QuartoEntity> quartoEntityList;
 
         try {
             quartoEntityList = repository.findAllByStatus(Status.LIBERADO);
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao consultar quartos liberados");
+            log.error("Erro ao consultar quartos liberados: {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar quartos liberados", e);
         }
 
         return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();

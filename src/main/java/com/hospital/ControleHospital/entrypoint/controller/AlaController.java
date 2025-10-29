@@ -17,7 +17,7 @@ public class AlaController {
     private AlaService service;
 
     @PostMapping
-    public ResponseEntity<AlaDto> cadastrar(@RequestBody AlaRequestDto alaRequest) {
+    public ResponseEntity<AlaDto> cadastrarAla(@RequestBody AlaRequestDto alaRequest) {
 
         AlaDto dtoRequest = new AlaDto(null, alaRequest.getEspecialidade(), alaRequest.getHospital());
 

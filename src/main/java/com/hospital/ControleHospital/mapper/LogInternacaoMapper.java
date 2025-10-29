@@ -6,16 +6,6 @@ import com.hospital.ControleHospital.infrastructure.entity.LogInternacaoEntity;
 
 public class LogInternacaoMapper {
 
-    public static LogInternacao dtoParaDomain(LogInternacaoDto dto) {
-        return new LogInternacao(
-                dto.getId(),
-                LeitoMapper.dtoParaDomain(dto.getLeito()),
-                PacienteMapper.dtoParaDomain(dto.getPaciente()),
-                dto.getDataInternamento(),
-                dto.getDataAlta()
-        );
-    }
-
     public static LogInternacaoDto domainParaDto(LogInternacao domain) {
         return new LogInternacaoDto(
                 domain.getId(),

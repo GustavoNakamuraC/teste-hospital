@@ -5,6 +5,8 @@ import com.hospital.ControleHospital.infrastructure.entity.LogInternacaoEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.LogInternacaoRepository;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +15,8 @@ import java.util.Optional;
 
 @Component
 public class LogInternacaoDataProvider {
+
+    private static final Logger log = LoggerFactory.getLogger(LogInternacaoDataProvider.class);
 
     @Autowired
     private LogInternacaoRepository repository;
@@ -24,7 +28,8 @@ public class LogInternacaoDataProvider {
         try {
             logInternacaoEntity = repository.save(logInternacaoEntity);
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao salvar Log de Internação");
+            log.error("Erro ao salvar log. {}", e.getMessage());
+            throw new DataProviderException("Erro ao salvar log de internação", e);
         }
 
         return LogInternacaoMapper.entityParaDomain(logInternacaoEntity);
@@ -37,7 +42,8 @@ public class LogInternacaoDataProvider {
         try {
             logInternacaoOptional = repository.findByPacienteIdAndDataAltaIsNull(idPaciente);
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao consultar leito ocupado por paciente.");
+            log.error("Erro ao consultar leito ocupado por paciente. {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar leito ocupado por paciente.", e);
         }
 
         return logInternacaoOptional.map(LogInternacaoMapper::entityParaDomain);
@@ -50,7 +56,8 @@ public class LogInternacaoDataProvider {
         try {
             logInternacao = repository.findAllByPacienteId(idPaciente);
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao consultar todos logs por paciente.");
+            log.error("Erro ao consultar todos logs por paciente. {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar todos logs por paciente.", e);
         }
 
         return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
@@ -63,7 +70,8 @@ public class LogInternacaoDataProvider {
         try {
             logInternacao = repository.findAllByLeitoId(idLeito);
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao consultar todos logs por leito.");
+            log.error("Erro ao consultar todos logs por leito. {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar todos logs por leito.", e);
         }
 
         return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
@@ -76,7 +84,8 @@ public class LogInternacaoDataProvider {
         try {
             logInternacao = repository.findAllByDataAltaIsNull();
         } catch (Exception e) {
-            throw new DataProviderException("Erro ao consultar todos pacientes internados.");
+            log.error("Erro ao consultar todos pacientes internados. {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar todos pacientes internados.", e);
         }
 
         return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();

@@ -22,7 +22,6 @@ public class QuartoController {
 
     @GetMapping("/liberados")
     public ResponseEntity<List<QuartoResponseDto>> consultarTodosQuartosLiberados() {
-
         List<QuartoDto> quartosLiberados = service.consultarTodosQuartosLiberados().stream()
                 .map(QuartoMapper::domainParaDto).toList();
 

@@ -6,7 +6,6 @@ import com.hospital.ControleHospital.entrypoint.dto.relatorio.HistoricoPacienteR
 public class HistoricoPacienteResponseMapper {
 
     public static HistoricoPacienteResponseDto domainParaDto(HistoricoPacienteResponse domain) {
-
         return new HistoricoPacienteResponseDto(
                 domain.getNomePaciente(),
                 domain.getAlaEspecialidade(),
