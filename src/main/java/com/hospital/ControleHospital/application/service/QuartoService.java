@@ -55,13 +55,28 @@ public class QuartoService {
     }
 
     public void ocuparQuarto(Quarto quarto) {
+
         quarto.setStatus(Status.OCUPADO);
         dataProvider.salvar(quarto);
     }
 
     public void liberarQuarto(Quarto quarto) {
+
         quarto.setStatus(Status.LIBERADO);
         dataProvider.salvar(quarto);
     }
 
+    public QuartoEspecialidadeResponse consultarQuantidadeQuartosPorEspecialidade(String especialidade) {
+
+        List<Quarto> quartosTotal = consultarTodosPorEspecialidade(especialidade);
+        List<Quarto> quartosLivres = quartosTotal.stream().filter(quarto -> quarto.getStatus().equals(Status.LIBERADO)).toList();
+        List<Quarto> quartosOcupados = quartosTotal.stream().filter(quarto -> quarto.getStatus().equals(Status.OCUPADO)).toList();
+
+        return new QuartoEspecialidadeResponse(
+                especialidade,
+                quartosLivres.size(),
+                quartosOcupados.size(),
+                quartosTotal.size()
+        );
+    }
 }
