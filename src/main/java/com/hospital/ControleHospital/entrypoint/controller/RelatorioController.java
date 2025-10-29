@@ -1,8 +1,10 @@
 package com.hospital.ControleHospital.entrypoint.controller;
 
 import com.hospital.ControleHospital.application.service.RelatorioService;
+import com.hospital.ControleHospital.entrypoint.dto.relatorio.PacienteLocalInternadoResponseDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoEspecialidadeResponseDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoPacienteResponseDto;
+import com.hospital.ControleHospital.mapper.relatorio.PacienteLocalInternadoResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoEspecialidadeResponseMapper;
 import com.hospital.ControleHospital.mapper.relatorio.QuartoPacienteResponseMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +25,8 @@ public class RelatorioController {
     public ResponseEntity<QuartoPacienteResponseDto> consultarQuartoPaciente(@PathVariable Long idPaciente) {
 
         QuartoPacienteResponseDto quartoPaciente = QuartoPacienteResponseMapper.domainParaDto(
-                service.consultarQuartoPorPaciente(idPaciente));
+                service.consultarQuartoPorPaciente(idPaciente)
+        );
 
         return ResponseEntity.ok(quartoPaciente);
     }
@@ -32,9 +35,19 @@ public class RelatorioController {
     public ResponseEntity<QuartoEspecialidadeResponseDto> consultarQuantidadeQuartosPorEspecialidade(@PathVariable String especialidade) {
 
         QuartoEspecialidadeResponseDto quartoEspecialidade = QuartoEspecialidadeResponseMapper.domainParaDto(
-                service.consultarQuantidadeQuartosPorEspecialidade(especialidade));
+                service.consultarQuantidadeQuartosPorEspecialidade(especialidade)
+        );
 
         return ResponseEntity.ok(quartoEspecialidade);
     }
 
+    @GetMapping("/local/paciente/{idPaciente}")
+    public ResponseEntity<PacienteLocalInternadoResponseDto> consultarLocalPacienteInternado(@PathVariable Long idPaciente) {
+
+        PacienteLocalInternadoResponseDto localPaciente = PacienteLocalInternadoResponseMapper.domainParaDto(
+                service.consultarLocalPacienteInternado(idPaciente)
+        );
+
+        return ResponseEntity.ok(localPaciente);
+    }
 }

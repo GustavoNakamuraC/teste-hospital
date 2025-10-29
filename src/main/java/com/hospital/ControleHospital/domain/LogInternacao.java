@@ -1,16 +1,17 @@
 package com.hospital.ControleHospital.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class LogInternacao {
 
     private Long id;
     private Leito leito;
     private Paciente paciente;
-    private LocalDate dataInternamento;
-    private LocalDate dataAlta;
+    private LocalDateTime dataInternamento;
+    private LocalDateTime dataAlta;
 
-    public LogInternacao(Long id, Leito leito, Paciente paciente, LocalDate dataInternamento, LocalDate dataAlta) {
+    public LogInternacao(Long id, Leito leito, Paciente paciente, LocalDateTime dataInternamento, LocalDateTime dataAlta) {
         this.id = id;
         this.leito = leito;
         this.paciente = paciente;
@@ -43,19 +44,19 @@ public class LogInternacao {
         this.paciente = paciente;
     }
 
-    public LocalDate getDataInternamento() {
+    public LocalDateTime getDataInternamento() {
         return dataInternamento;
     }
 
-    public void setDataInternamento(LocalDate dataInternamento) {
+    public void setDataInternamento(LocalDateTime dataInternamento) {
         this.dataInternamento = dataInternamento;
     }
 
-    public LocalDate getDataAlta() {
+    public LocalDateTime getDataAlta() {
         return dataAlta;
     }
 
-    public void setDataAlta(LocalDate dataAlta) {
+    public void setDataAlta(LocalDateTime dataAlta) {
         this.dataAlta = dataAlta;
     }
 

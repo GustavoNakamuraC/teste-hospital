@@ -1,16 +1,17 @@
 package com.hospital.ControleHospital.entrypoint.dto;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class LogInternacaoDto {
 
     private Long id;
     private LeitoDto leito;
     private PacienteDto paciente;
-    private LocalDate dataInternamento;
-    private LocalDate dataAlta;
+    private LocalDateTime dataInternamento;
+    private LocalDateTime dataAlta;
 
-    public LogInternacaoDto(Long id, LeitoDto leito, PacienteDto paciente, LocalDate dataInternamento, LocalDate dataAlta) {
+    public LogInternacaoDto(Long id, LeitoDto leito, PacienteDto paciente, LocalDateTime dataInternamento, LocalDateTime dataAlta) {
         this.id = id;
         this.leito = leito;
         this.paciente = paciente;
@@ -31,11 +32,11 @@ public class LogInternacaoDto {
         return paciente;
     }
 
-    public LocalDate getDataInternamento() {
+    public LocalDateTime getDataInternamento() {
         return dataInternamento;
     }
 
-    public LocalDate getDataAlta() {
+    public LocalDateTime getDataAlta() {
         return dataAlta;
     }
 

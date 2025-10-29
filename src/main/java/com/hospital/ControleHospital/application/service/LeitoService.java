@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -84,7 +85,7 @@ public class LeitoService {
                     null,
                     leitoSalvo,
                     pacienteConsultado,
-                    LocalDate.now(),
+                    LocalDateTime.now(),
                     null
         ));
     }
@@ -103,7 +104,7 @@ public class LeitoService {
         quartoService.liberarQuarto(quarto);
 
         logInternadoSalvo.setLeito(leitoDesocupado);
-        logInternadoSalvo.setDataAlta(LocalDate.now());
+        logInternadoSalvo.setDataAlta(LocalDateTime.now());
 
         return logInternacaoService.cadastrarLog(logInternadoSalvo);
     }

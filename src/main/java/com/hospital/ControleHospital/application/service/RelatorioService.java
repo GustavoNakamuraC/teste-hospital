@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.domain.*;
+import com.hospital.ControleHospital.domain.relatorio.PacienteLocalInternadoResponse;
 import com.hospital.ControleHospital.domain.relatorio.QuartoEspecialidadeResponse;
 import com.hospital.ControleHospital.domain.relatorio.QuartoPacienteResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,9 @@ public class RelatorioService {
 
     @Autowired
     private QuartoService quartoService;
+
+    @Autowired
+    private LogInternacaoService logInternacaoService;
 
     public QuartoPacienteResponse consultarQuartoPorPaciente(Long idPaciente) {
 
@@ -43,6 +47,19 @@ public class RelatorioService {
                 quartosLivres.size(),
                 quartosOcupados.size(),
                 quartosTotal.size()
+        );
+    }
+
+    public PacienteLocalInternadoResponse consultarLocalPacienteInternado(Long idPaciente) {
+
+        LogInternacao logPaciente = logInternacaoService.consultarLogPorPacienteId(idPaciente);
+
+        return new PacienteLocalInternadoResponse(
+                logPaciente.getLeito().getQuarto().getAla().getHospital().getNome(),
+                logPaciente.getLeito().getQuarto().getAla().getEspecialidade(),
+                logPaciente.getLeito().getQuarto().getCodigo(),
+                logPaciente.getPaciente().getNome(),
+                logPaciente.getDataInternamento()
         );
     }
 }

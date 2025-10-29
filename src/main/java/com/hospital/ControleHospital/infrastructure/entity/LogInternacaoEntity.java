@@ -2,6 +2,7 @@ package com.hospital.ControleHospital.infrastructure.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity(name = "LogInternacao")
 @Table(name = "logs_internacao")
@@ -19,13 +20,13 @@ public class LogInternacaoEntity {
     @JoinColumn(name = "paciente_id")
     private PacienteEntity paciente;
 
-    private LocalDate dataInternamento;
-    private LocalDate dataAlta;
+    private LocalDateTime dataInternamento;
+    private LocalDateTime dataAlta;
 
     public LogInternacaoEntity() {
     }
 
-    public LogInternacaoEntity(Long id, LeitoEntity leito, PacienteEntity paciente, LocalDate dataInternamento, LocalDate dataAlta) {
+    public LogInternacaoEntity(Long id, LeitoEntity leito, PacienteEntity paciente, LocalDateTime dataInternamento, LocalDateTime dataAlta) {
         this.id = id;
         this.leito = leito;
         this.paciente = paciente;
@@ -46,11 +47,11 @@ public class LogInternacaoEntity {
         return paciente;
     }
 
-    public LocalDate getDataInternamento() {
+    public LocalDateTime getDataInternamento() {
         return dataInternamento;
     }
 
-    public LocalDate getDataAlta() {
+    public LocalDateTime getDataAlta() {
         return dataAlta;
     }
 }
