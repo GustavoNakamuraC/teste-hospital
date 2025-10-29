@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.infrastructure.dataprovider;
 
 import com.hospital.ControleHospital.domain.Quarto;
+import com.hospital.ControleHospital.domain.Status;
 import com.hospital.ControleHospital.infrastructure.entity.QuartoEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.QuartoRepository;
@@ -37,6 +38,19 @@ public class QuartoDataProvider {
             quartoEntityList = repository.findAllByAlaEspecialidade(alaEspecialidade);
         } catch (Exception e){
             throw new DataProviderException("Erro ao consultar quartos por especialidade");
+        }
+
+        return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();
+    }
+
+    public List<Quarto> consultarTodosQuartosLiberados() {
+
+        List<QuartoEntity> quartoEntityList;
+
+        try {
+            quartoEntityList = repository.findAllByStatus(Status.LIBERADO);
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar quartos liberados");
         }
 
         return quartoEntityList.stream().map(QuartoMapper::entityParaDomain).toList();

@@ -3,7 +3,6 @@ package com.hospital.ControleHospital.application.service;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.QuartoDataProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,6 +32,10 @@ public class QuartoService {
 
     public List<Quarto> consultarTodosPorEspecialidade(String alaEspecialidade) {
         return dataProvider.consultarTodosPorEspecialidade(alaEspecialidade);
+    }
+
+    public List<Quarto> consultarTodosQuartosLiberados() {
+        return dataProvider.consultarTodosQuartosLiberados();
     }
 
     public void ocuparQuarto(Quarto quarto) {
