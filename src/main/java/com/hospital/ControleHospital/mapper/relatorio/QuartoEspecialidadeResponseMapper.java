@@ -1,7 +1,7 @@
-package com.hospital.ControleHospital.mapper;
+package com.hospital.ControleHospital.mapper.relatorio;
 
-import com.hospital.ControleHospital.domain.QuartoEspecialidadeResponse;
-import com.hospital.ControleHospital.entrypoint.dto.QuartoEspecialidadeResponseDto;
+import com.hospital.ControleHospital.domain.relatorio.QuartoEspecialidadeResponse;
+import com.hospital.ControleHospital.entrypoint.dto.relatorio.QuartoEspecialidadeResponseDto;
 
 public class QuartoEspecialidadeResponseMapper {
 

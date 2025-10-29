@@ -1,4 +1,4 @@
-package com.hospital.ControleHospital.entrypoint.dto;
+package com.hospital.ControleHospital.entrypoint.dto.relatorio;
 
 public class QuartoEspecialidadeResponseDto {
 

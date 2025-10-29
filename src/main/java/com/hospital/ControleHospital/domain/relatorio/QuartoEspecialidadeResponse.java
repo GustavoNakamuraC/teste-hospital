@@ -1,4 +1,4 @@
-package com.hospital.ControleHospital.domain;
+package com.hospital.ControleHospital.domain.relatorio;
 
 public class QuartoEspecialidadeResponse {
 

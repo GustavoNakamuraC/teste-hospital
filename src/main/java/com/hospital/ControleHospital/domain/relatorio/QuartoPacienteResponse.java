@@ -1,4 +1,7 @@
-package com.hospital.ControleHospital.domain;
+package com.hospital.ControleHospital.domain.relatorio;
+
+import com.hospital.ControleHospital.domain.Paciente;
+import com.hospital.ControleHospital.domain.Quarto;
 
 public class QuartoPacienteResponse {
 

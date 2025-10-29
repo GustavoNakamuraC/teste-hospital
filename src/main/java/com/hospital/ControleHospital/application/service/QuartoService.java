@@ -14,13 +14,6 @@ public class QuartoService {
     @Autowired
     private QuartoDataProvider dataProvider;
 
-    @Autowired
-    private PacienteService pacienteService;
-
-    @Autowired
-    @Lazy
-    private LeitoService leitoService;
-
     public void cadastrarQuarto(Integer qtdQuartos, Ala ala) {
 
         Quarto novoQuarto = new Quarto(
@@ -38,18 +31,6 @@ public class QuartoService {
         }
     }
 
-    public QuartoPacienteResponse consultarQuartoPorPaciente(Long idPaciente) {
-
-        Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
-        Leito leitoConsultado = leitoService.consultarPorPacienteId(idPaciente);
-
-        return new QuartoPacienteResponse(
-                leitoConsultado.getQuarto(),
-                pacienteConsultado
-        );
-
-    }
-
     public List<Quarto> consultarTodosPorEspecialidade(String alaEspecialidade) {
         return dataProvider.consultarTodosPorEspecialidade(alaEspecialidade);
     }
@@ -64,19 +45,5 @@ public class QuartoService {
 
         quarto.setStatus(Status.LIBERADO);
         dataProvider.salvar(quarto);
-    }
-
-    public QuartoEspecialidadeResponse consultarQuantidadeQuartosPorEspecialidade(String especialidade) {
-
-        List<Quarto> quartosTotal = consultarTodosPorEspecialidade(especialidade);
-        List<Quarto> quartosLivres = quartosTotal.stream().filter(quarto -> quarto.getStatus().equals(Status.LIBERADO)).toList();
-        List<Quarto> quartosOcupados = quartosTotal.stream().filter(quarto -> quarto.getStatus().equals(Status.OCUPADO)).toList();
-
-        return new QuartoEspecialidadeResponse(
-                especialidade,
-                quartosLivres.size(),
-                quartosOcupados.size(),
-                quartosTotal.size()
-        );
     }
 }

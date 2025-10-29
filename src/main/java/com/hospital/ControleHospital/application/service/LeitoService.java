@@ -19,7 +19,6 @@ public class LeitoService {
     private LeitoDataProvider dataprovider;
 
     @Autowired
-    @Lazy
     private QuartoService quartoService;
 
     @Autowired

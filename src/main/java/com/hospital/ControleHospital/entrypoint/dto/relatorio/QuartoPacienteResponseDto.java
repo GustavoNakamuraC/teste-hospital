@@ -1,4 +1,7 @@
-package com.hospital.ControleHospital.entrypoint.dto;
+package com.hospital.ControleHospital.entrypoint.dto.relatorio;
+
+import com.hospital.ControleHospital.entrypoint.dto.PacienteDto;
+import com.hospital.ControleHospital.entrypoint.dto.QuartoDto;
 
 public class QuartoPacienteResponseDto {
 
