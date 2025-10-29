@@ -3,17 +3,17 @@ package com.hospital.ControleHospital.entrypoint.controller;
 import com.hospital.ControleHospital.application.service.PacienteService;
 import com.hospital.ControleHospital.entrypoint.dto.PacienteDto;
 import com.hospital.ControleHospital.mapper.PacienteMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/pacientes")
 public class PacienteController {
 
-    @Autowired
-    private PacienteService service;
+    private final PacienteService service;
 
     @PostMapping
     public ResponseEntity<PacienteDto> cadastrar(@RequestBody PacienteDto novoPacienteDto) {

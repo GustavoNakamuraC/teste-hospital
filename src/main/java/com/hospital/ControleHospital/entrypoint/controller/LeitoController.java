@@ -3,18 +3,18 @@ package com.hospital.ControleHospital.entrypoint.controller;
 import com.hospital.ControleHospital.application.service.LeitoService;
 import com.hospital.ControleHospital.entrypoint.dto.LeitoDto;
 import com.hospital.ControleHospital.mapper.LeitoMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/leitos")
 public class LeitoController {
 
-    @Autowired
-    private LeitoService service;
+    private final LeitoService service;
 
     @GetMapping
     public ResponseEntity<List<LeitoDto>> consultarTodosLeitos() {

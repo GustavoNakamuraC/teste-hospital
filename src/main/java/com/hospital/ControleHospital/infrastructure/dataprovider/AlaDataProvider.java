@@ -5,18 +5,16 @@ import com.hospital.ControleHospital.infrastructure.entity.AlaEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.AlaRepository;
 import com.hospital.ControleHospital.mapper.AlaMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class AlaDataProvider {
 
-    private static final Logger log = LoggerFactory.getLogger(AlaDataProvider.class);
-
-    @Autowired
-    private AlaRepository repository;
+    private final AlaRepository repository;
 
     public Ala salvar(Ala novaAla) {
 

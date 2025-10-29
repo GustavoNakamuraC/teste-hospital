@@ -4,16 +4,16 @@ import com.hospital.ControleHospital.application.service.LogInternacaoService;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoRequestDto;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/internacoes")
 public class LogInternacaoController {
 
-    @Autowired
-    private LogInternacaoService service;
+    private final LogInternacaoService service;
 
     @PostMapping("/internar")
     public ResponseEntity<LogInternacaoDto> internarPaciente(@RequestBody LogInternacaoRequestDto logInternacaoRequestDto) {

@@ -1,9 +1,17 @@
 package com.hospital.ControleHospital.infrastructure.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Entity(name = "Ala")
 @Table(name = "alas")
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class AlaEntity {
 
     @Id
@@ -14,35 +22,4 @@ public class AlaEntity {
     @ManyToOne
     @JoinColumn(name = "hospital_id")
     private HospitalEntity hospital;
-
-    public AlaEntity() {
-    }
-
-    public AlaEntity(Long id, String especialidade, HospitalEntity hospital) {
-        this.id = id;
-        this.especialidade = especialidade;
-        this.hospital = hospital;
-    }
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getEspecialidade() {
-        return especialidade;
-    }
-
-    public HospitalEntity getHospital() {
-        return hospital;
-    }
-
-    @Override
-    public String toString() {
-        return "AlaEntity{" +
-                "id=" + id +
-                ", especialidade='" + especialidade + '\'' +
-                ", hospital=" + hospital +
-                '}';
-    }
 }

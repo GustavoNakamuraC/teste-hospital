@@ -5,20 +5,18 @@ import com.hospital.ControleHospital.infrastructure.entity.HospitalEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.HospitalRepository;
 import com.hospital.ControleHospital.mapper.HospitalMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class HospitalDataProvider {
 
-    private static final Logger log = LoggerFactory.getLogger(HospitalDataProvider.class);
-
-    @Autowired
-    private HospitalRepository repository;
+    private final HospitalRepository repository;
 
     public Hospital salvar(Hospital hospital) {
 

@@ -4,17 +4,17 @@ import com.hospital.ControleHospital.application.service.AlaService;
 import com.hospital.ControleHospital.entrypoint.dto.AlaDto;
 import com.hospital.ControleHospital.entrypoint.dto.AlaRequestDto;
 import com.hospital.ControleHospital.mapper.AlaMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/alas")
 public class AlaController {
 
-    @Autowired
-    private AlaService service;
+    private final AlaService service;
 
     @PostMapping
     public ResponseEntity<AlaDto> cadastrarAla(@RequestBody AlaRequestDto alaRequest) {

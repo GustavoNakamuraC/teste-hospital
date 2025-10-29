@@ -4,7 +4,7 @@ import com.hospital.ControleHospital.application.service.QuartoService;
 import com.hospital.ControleHospital.entrypoint.dto.QuartoDto;
 import com.hospital.ControleHospital.entrypoint.dto.QuartoResponseDto;
 import com.hospital.ControleHospital.mapper.QuartoMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/quartos")
 public class QuartoController {
 
-    @Autowired
-    private QuartoService service;
+    private final QuartoService service;
 
     @GetMapping("/liberados")
     public ResponseEntity<List<QuartoResponseDto>> consultarTodosQuartosLiberados() {
