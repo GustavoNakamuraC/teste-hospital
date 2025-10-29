@@ -68,5 +68,18 @@ public class LogInternacaoDataProvider {
 
         return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
     }
+
+    public List<LogInternacao> consultarTodosInternados() {
+
+        List<LogInternacaoEntity> logInternacao;
+
+        try {
+            logInternacao = repository.findAllByDataAltaIsNull();
+        } catch (Exception e) {
+            throw new DataProviderException("Erro ao consultar todos pacientes internados.");
+        }
+
+        return logInternacao.stream().map(LogInternacaoMapper::entityParaDomain).toList();
+    }
 }
 

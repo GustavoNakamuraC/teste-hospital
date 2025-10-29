@@ -46,4 +46,8 @@ public class LogInternacaoService {
     public List<LogInternacao> consultarTodosLogsPorLeito(Long idLeito) {
         return dataprovider.consultarTodosLogsPorLeito(idLeito);
     }
+
+    public List<LogInternacao> consultarTodosInternados() {
+        return dataprovider.consultarTodosInternados();
+    }
 }

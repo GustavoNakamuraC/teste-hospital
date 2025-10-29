@@ -1,4 +1,4 @@
-package com.hospital.ControleHospital.mapper;
+package com.hospital.ControleHospital.mapper.relatorio;
 
 import com.hospital.ControleHospital.domain.relatorio.HistoricoPacienteResponse;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.HistoricoPacienteResponseDto;

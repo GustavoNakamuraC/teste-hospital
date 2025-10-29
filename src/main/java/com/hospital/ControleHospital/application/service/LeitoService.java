@@ -114,10 +114,6 @@ public class LeitoService {
         return dataprovider.consultarLivresPorEspecialidade(alaEspecialidade);
     }
 
-    public List<LogInternacao> consultarHistoricoLeito(Long idLeito) {
-        return logInternacaoService.consultarTodosLogsPorLeito(idLeito);
-    }
-
     public Leito consultarPorPacienteId(Long idPaciente) {
         Optional<Leito> leitoOptional = dataprovider.consultarPorPacienteId(idPaciente);
 
