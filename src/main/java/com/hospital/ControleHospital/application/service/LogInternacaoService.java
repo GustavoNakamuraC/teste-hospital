@@ -3,6 +3,7 @@ package com.hospital.ControleHospital.application.service;
 import com.hospital.ControleHospital.application.exception.LeitosIndisponiveisException;
 import com.hospital.ControleHospital.application.exception.LogInternacaoNaoEncontradoException;
 import com.hospital.ControleHospital.application.exception.PacienteInternadoException;
+import com.hospital.ControleHospital.application.exception.VinculoJaCadastradoException;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LogInternacaoDataProvider;
 import lombok.RequiredArgsConstructor;
