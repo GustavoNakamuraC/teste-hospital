@@ -11,4 +11,5 @@ public class LogInternacaoRequestDto {
 
     private Long idPaciente;
     private String alaEspecialidade;
+    private Long idMedico;
 }

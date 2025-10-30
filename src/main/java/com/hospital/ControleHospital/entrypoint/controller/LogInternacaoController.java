@@ -19,7 +19,10 @@ public class LogInternacaoController {
     public ResponseEntity<LogInternacaoDto> internarPaciente(@RequestBody LogInternacaoRequestDto logInternacaoRequestDto) {
 
         LogInternacaoDto logInternacaoDto = LogInternacaoMapper.domainParaDto(
-                service.internarPaciente(logInternacaoRequestDto.getAlaEspecialidade(), logInternacaoRequestDto.getIdPaciente())
+                service.internarPaciente(
+                        logInternacaoRequestDto.getAlaEspecialidade(),
+                        logInternacaoRequestDto.getIdPaciente(),
+                        logInternacaoRequestDto.getIdMedico())
         );
 
         return ResponseEntity.ok(logInternacaoDto);
@@ -30,6 +33,18 @@ public class LogInternacaoController {
 
         LogInternacaoDto logInternacaoDto = LogInternacaoMapper.domainParaDto(
                 service.darAltaPaciente(idPaciente)
+        );
+
+        return ResponseEntity.ok(logInternacaoDto);
+    }
+
+    @PatchMapping("/vincular/medico/{idMedico}/paciente/{idPaciente}")
+    public ResponseEntity<LogInternacaoDto> vincularMedico(
+            @PathVariable("idMedico") Long idMedico,
+            @PathVariable("idPaciente") Long idPaciente) {
+
+        LogInternacaoDto logInternacaoDto = LogInternacaoMapper.domainParaDto(
+                service.vincularMedico(idMedico, idPaciente)
         );
 
         return ResponseEntity.ok(logInternacaoDto);

@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity(name = "LogInternacao")
@@ -31,4 +30,8 @@ public class LogInternacaoEntity {
 
     private LocalDateTime dataInternamento;
     private LocalDateTime dataAlta;
+
+    @ManyToOne
+    @JoinColumn(name = "medico_id")
+    private MedicoEntity medico;
 }

@@ -11,5 +11,4 @@ public class PacienteDto {
 
     private Long id;
     private String nome;
-    private MedicoDto medico;
 }

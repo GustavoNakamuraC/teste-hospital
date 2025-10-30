@@ -1,6 +1,7 @@
 package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.application.exception.MedicoJaCadastradoException;
+import com.hospital.ControleHospital.application.exception.MedicoNaoEncontradoException;
 import com.hospital.ControleHospital.domain.Medico;
 import com.hospital.ControleHospital.infrastructure.dataprovider.MedicoDataProvider;
 import lombok.RequiredArgsConstructor;
@@ -29,5 +30,17 @@ public class MedicoService {
 
         log.info("Medico salvo com sucesso: {}", medicoSalvo);
         return medicoSalvo;
+    }
+
+    public Medico consultarMedicoPorId(Long idMedico) {
+        log.info("Consultando Medico: {}", idMedico);
+
+        Optional<Medico> medicoOptional = dataProvider.consultarPorId(idMedico);
+
+        if (medicoOptional.isEmpty()) {
+            throw new MedicoNaoEncontradoException("Id do médico não encontrado no banco.");
+        }
+
+        return medicoOptional.get();
     }
 }

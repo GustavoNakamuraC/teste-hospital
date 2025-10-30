@@ -16,4 +16,5 @@ public class LogInternacaoDto {
     private PacienteDto paciente;
     private LocalDateTime dataInternamento;
     private LocalDateTime dataAlta;
+    private MedicoDto medico;
 }

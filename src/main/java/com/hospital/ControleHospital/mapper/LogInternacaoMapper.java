@@ -12,7 +12,8 @@ public class LogInternacaoMapper {
                 LeitoMapper.domainParaDto(domain.getLeito()),
                 PacienteMapper.domainParaDto(domain.getPaciente()),
                 domain.getDataInternamento(),
-                domain.getDataAlta()
+                domain.getDataAlta(),
+                domain.getMedico() != null ? MedicoMapper.domainParaDto(domain.getMedico()) : null
         );
     }
 
@@ -22,7 +23,8 @@ public class LogInternacaoMapper {
                 LeitoMapper.domainParaEntity(domain.getLeito()),
                 PacienteMapper.domainParaEntity(domain.getPaciente()),
                 domain.getDataInternamento(),
-                domain.getDataAlta()
+                domain.getDataAlta(),
+                domain.getMedico() != null ? MedicoMapper.domainParaEntity(domain.getMedico()) : null
         );
     }
 
@@ -32,7 +34,8 @@ public class LogInternacaoMapper {
                 LeitoMapper.entityParaDomain(entity.getLeito()),
                 PacienteMapper.entityParaDomain(entity.getPaciente()),
                 entity.getDataInternamento(),
-                entity.getDataAlta()
+                entity.getDataAlta(),
+                entity.getMedico() != null ? MedicoMapper.entityParaDomain(entity.getMedico()) : null
         );
     }
 }

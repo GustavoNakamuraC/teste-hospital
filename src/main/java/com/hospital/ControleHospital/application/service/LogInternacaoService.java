@@ -22,9 +22,10 @@ public class LogInternacaoService {
     private final LeitoService leitoService;
     private final PacienteService pacienteService;
     private final QuartoService quartoService;
+    private final MedicoService medicoService;
 
-    public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente) {
-        log.info("Iniciando internacao paciente. Especialidade: {}, Id do paciente: {}", alaEspecialidade, idPaciente);
+    public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente, Long idMedico) {
+        log.info("Iniciando internacao paciente. Especialidade: {}, Id do paciente: {}, Id do medico: {}", alaEspecialidade, idPaciente, idMedico);
 
         consultarPacienteInternado(idPaciente);
         List<Leito> leitosDisponiveis = leitoService.consultarLeitosLivresPorEspecialidade(alaEspecialidade);
@@ -34,8 +35,16 @@ public class LogInternacaoService {
         }
 
         Leito leito = leitosDisponiveis.getFirst();
-        Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
 
+        Medico medicoConsultado;
+
+        if (idMedico != null) {
+            medicoConsultado = medicoService.consultarMedicoPorId(idMedico);
+        } else {
+            medicoConsultado = null;
+        }
+
+        Paciente pacienteConsultado = pacienteService.consultarPorId(idPaciente);
         Leito leitoOcupado = leitoService.ocuparLeito(leito, pacienteConsultado);
 
         Quarto quarto = leitoOcupado.getQuarto();
@@ -52,10 +61,11 @@ public class LogInternacaoService {
                         leitoOcupado,
                         pacienteConsultado,
                         LocalDateTime.now(),
-                        null
+                        null,
+                        medicoConsultado
                 ));
 
-        log.info("Salvo com sucesso: {}", logSalvo);
+        log.info("Paciente internado com sucesso: {}", logSalvo);
         return logSalvo;
     }
 
@@ -73,7 +83,24 @@ public class LogInternacaoService {
 
         LogInternacao logSalvo = dataprovider.salvar(logInternadoConsultado);
 
-        log.info("Salvo com sucesso: {}", logSalvo);
+        log.info("Paciente teve alta com sucesso: {}", logSalvo);
+        return logSalvo;
+    }
+
+    public LogInternacao vincularMedico(Long idMedico, Long idPaciente) {
+        log.info("Vinculando médico à um paciente. Id do médico: {}, Id do paciente: {}", idMedico, idPaciente);
+
+        LogInternacao logInternacao = consultarLogPorPacienteId(idPaciente);
+        Medico medico = medicoService.consultarMedicoPorId(idMedico);
+
+        if (logInternacao.getMedico() != null) {
+            throw new VinculoJaCadastradoException("Paciente já tem um vinculo com médico.");
+        }
+
+        logInternacao.setMedico(medico);
+        LogInternacao logSalvo = dataprovider.salvar(logInternacao);
+
+        log.info("Médico vinculado a paciente com sucesso: {}", logSalvo);
         return logSalvo;
     }
 

@@ -18,4 +18,5 @@ public class LogInternacao {
     private Paciente paciente;
     private LocalDateTime dataInternamento;
     private LocalDateTime dataAlta;
+    private Medico medico;
 }

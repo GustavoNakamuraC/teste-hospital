@@ -45,4 +45,18 @@ public class MedicoDataProvider {
 
         return medicoEntity.map(MedicoMapper::entityParaDomain);
     }
+
+    public Optional<Medico> consultarPorId(Long idMedico) {
+
+        Optional<MedicoEntity> medicoEntity;
+
+        try {
+            medicoEntity = repository.findById(idMedico);
+        } catch (Exception e) {
+            log.error("Erro ao consultar medico por ID: {}", e.getMessage());
+            throw new DataProviderException("Erro ao consultar medico por ID", e);
+        }
+
+        return medicoEntity.map(MedicoMapper::entityParaDomain);
+    }
 }

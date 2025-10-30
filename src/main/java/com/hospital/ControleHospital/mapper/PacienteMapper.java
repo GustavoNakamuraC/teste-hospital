@@ -9,32 +9,28 @@ public class PacienteMapper {
     public  static Paciente dtoParaDomain(PacienteDto dto) {
         return new Paciente(
                 dto.getId(),
-                dto.getNome(),
-                MedicoMapper.dtoParaDomain(dto.getMedico())
+                dto.getNome()
         );
     }
 
     public static PacienteDto domainParaDto(Paciente domain) {
         return new PacienteDto(
                 domain.getId(),
-                domain.getNome(),
-                MedicoMapper.domainParaDto(domain.getMedico())
+                domain.getNome()
         );
     }
 
     public static PacienteEntity domainParaEntity(Paciente domain) {
         return new PacienteEntity(
                 domain.getId(),
-                domain.getNome(),
-                MedicoMapper.domainParaEntity(domain.getMedico())
+                domain.getNome()
         );
     }
 
     public static Paciente entityParaDomain(PacienteEntity entity) {
         return new Paciente(
                 entity.getId(),
-                entity.getNome(),
-                MedicoMapper.entityParaDomain(entity.getMedico())
+                entity.getNome()
         );
     }
 }
