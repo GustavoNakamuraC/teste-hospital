@@ -3,6 +3,7 @@ package com.hospital.ControleHospital.entrypoint.controller;
 import com.hospital.ControleHospital.application.service.HospitalService;
 import com.hospital.ControleHospital.entrypoint.dto.HospitalDto;
 import com.hospital.ControleHospital.mapper.HospitalMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +20,7 @@ public class HospitalController {
     private final HospitalService service;
 
     @PostMapping
-    public ResponseEntity<HospitalDto> cadastrarHospital(@RequestBody HospitalDto novoHospitalDto) {
+    public ResponseEntity<HospitalDto> cadastrarHospital(@RequestBody @Valid HospitalDto novoHospitalDto) {
 
         HospitalDto hospitalDto = HospitalMapper.domainParaDto(
                 service.cadastrarHospital(HospitalMapper.dtoParaDomain(novoHospitalDto))

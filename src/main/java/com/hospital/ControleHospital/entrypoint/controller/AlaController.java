@@ -4,6 +4,7 @@ import com.hospital.ControleHospital.application.service.AlaService;
 import com.hospital.ControleHospital.entrypoint.dto.AlaDto;
 import com.hospital.ControleHospital.entrypoint.dto.AlaRequestDto;
 import com.hospital.ControleHospital.mapper.AlaMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class AlaController {
     private final AlaService service;
 
     @PostMapping
-    public ResponseEntity<AlaDto> cadastrarAla(@RequestBody AlaRequestDto alaRequest) {
+    public ResponseEntity<AlaDto> cadastrarAla(@RequestBody @Valid AlaRequestDto alaRequest) {
 
         AlaDto dtoRequest = new AlaDto(null, alaRequest.getEspecialidade(), alaRequest.getHospital());
 

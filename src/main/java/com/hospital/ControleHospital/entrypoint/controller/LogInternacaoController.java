@@ -4,6 +4,7 @@ import com.hospital.ControleHospital.application.service.LogInternacaoService;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
 import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoRequestDto;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,7 @@ public class LogInternacaoController {
     private final LogInternacaoService service;
 
     @PostMapping("/internar")
-    public ResponseEntity<LogInternacaoDto> internarPaciente(@RequestBody LogInternacaoRequestDto logInternacaoRequestDto) {
+    public ResponseEntity<LogInternacaoDto> internarPaciente(@RequestBody @Valid LogInternacaoRequestDto logInternacaoRequestDto) {
 
         LogInternacaoDto logInternacaoDto = LogInternacaoMapper.domainParaDto(
                 service.internarPaciente(

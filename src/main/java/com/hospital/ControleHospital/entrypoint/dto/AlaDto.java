@@ -12,5 +12,4 @@ public class AlaDto {
     private Long id;
     private String especialidade;
     private HospitalDto hospital;
-
 }
