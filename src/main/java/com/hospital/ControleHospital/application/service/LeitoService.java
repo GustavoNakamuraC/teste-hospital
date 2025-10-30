@@ -3,24 +3,20 @@ package com.hospital.ControleHospital.application.service;
 import com.hospital.ControleHospital.application.exception.LeitoNaoEncontradoException;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LeitoDataProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class LeitoService {
 
-    private static final Logger log = LoggerFactory.getLogger(LeitoService.class);
-
-    @Autowired
-    private LeitoDataProvider dataprovider;
-
-    @Autowired
-    private QuartoService quartoService;
+    private final LeitoDataProvider dataprovider;
+    private final QuartoService quartoService;
 
     public void cadastrarLeito(Integer qtdLeitos, String alaEspecialidade) {
         log.info("Cadastrando Leito. Quantidade: {}, Especialidade: {}", qtdLeitos,alaEspecialidade);

@@ -2,7 +2,7 @@ package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.domain.relatorio.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -15,19 +15,13 @@ import java.util.Comparator;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RelatorioService {
 
-    @Autowired
-    private PacienteService pacienteService;
-
-    @Autowired
-    private LeitoService leitoService;
-
-    @Autowired
-    private QuartoService quartoService;
-
-    @Autowired
-    private LogInternacaoService logInternacaoService;
+    private final PacienteService pacienteService;
+    private final LeitoService leitoService;
+    private final QuartoService quartoService;
+    private final LogInternacaoService logInternacaoService;
 
     public QuartoPacienteResponse consultarQuartoPorPaciente(Long idPaciente) {
 

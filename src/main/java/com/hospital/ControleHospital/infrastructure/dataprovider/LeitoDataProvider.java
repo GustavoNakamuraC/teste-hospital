@@ -6,21 +6,19 @@ import com.hospital.ControleHospital.infrastructure.entity.LeitoEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.LeitoRepository;
 import com.hospital.ControleHospital.mapper.LeitoMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class LeitoDataProvider {
 
-    private static final Logger log = LoggerFactory.getLogger(LeitoDataProvider.class);
-
-    @Autowired
-    private LeitoRepository repository;
+    private final LeitoRepository repository;
 
     public Leito salvar(Leito leito){
 

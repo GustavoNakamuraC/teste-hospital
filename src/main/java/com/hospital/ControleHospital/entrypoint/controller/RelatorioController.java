@@ -5,7 +5,7 @@ import com.hospital.ControleHospital.entrypoint.dto.LogInternacaoDto;
 import com.hospital.ControleHospital.entrypoint.dto.relatorio.*;
 import com.hospital.ControleHospital.mapper.relatorio.*;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/relatorios")
 public class RelatorioController {
 
-    @Autowired
-    private RelatorioService service;
+    private final RelatorioService service;
 
     @GetMapping("/quarto/paciente/{idPaciente}")
     public ResponseEntity<QuartoPacienteResponseDto> consultarQuartoPaciente(@PathVariable Long idPaciente) {

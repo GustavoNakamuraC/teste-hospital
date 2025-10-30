@@ -2,20 +2,18 @@ package com.hospital.ControleHospital.application.service;
 
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.QuartoDataProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class QuartoService {
 
-    private static final Logger log = LoggerFactory.getLogger(QuartoService.class);
-
-    @Autowired
-    private QuartoDataProvider dataProvider;
+    private final QuartoDataProvider dataProvider;
 
     public void cadastrarQuarto(Integer qtdQuartos, Ala ala) {
         log.info("Cadastrando quarto. Quantidade: {}, Ala: {}", qtdQuartos, ala);

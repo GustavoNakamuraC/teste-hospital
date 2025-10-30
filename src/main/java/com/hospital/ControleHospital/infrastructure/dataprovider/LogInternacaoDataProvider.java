@@ -5,21 +5,19 @@ import com.hospital.ControleHospital.infrastructure.entity.LogInternacaoEntity;
 import com.hospital.ControleHospital.infrastructure.exception.DataProviderException;
 import com.hospital.ControleHospital.infrastructure.repository.LogInternacaoRepository;
 import com.hospital.ControleHospital.mapper.LogInternacaoMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class LogInternacaoDataProvider {
 
-    private static final Logger log = LoggerFactory.getLogger(LogInternacaoDataProvider.class);
-
-    @Autowired
-    private LogInternacaoRepository repository;
+    private final LogInternacaoRepository repository;
 
     public LogInternacao salvar(LogInternacao logInternacao) {
 

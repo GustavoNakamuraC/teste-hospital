@@ -2,9 +2,17 @@ package com.hospital.ControleHospital.infrastructure.entity;
 
 import com.hospital.ControleHospital.domain.Status;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Entity(name = "Leito")
 @Table(name = "leitos")
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class LeitoEntity {
 
     @Id
@@ -22,47 +30,4 @@ public class LeitoEntity {
     @OneToOne
     @JoinColumn(name = "paciente_id")
     private PacienteEntity paciente;
-
-    public LeitoEntity() {
-    }
-
-    public LeitoEntity(Long id, String codigo, Status status, QuartoEntity quarto, PacienteEntity paciente) {
-        this.id = id;
-        this.codigo = codigo;
-        this.status = status;
-        this.quarto = quarto;
-        this.paciente = paciente;
-    }
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getCodigo() {
-        return codigo;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public QuartoEntity getQuarto() {
-        return quarto;
-    }
-
-    public PacienteEntity getPaciente() {
-        return paciente;
-    }
-
-    @Override
-    public String toString() {
-        return "LeitoEntity{" +
-                "id=" + id +
-                ", codigo='" + codigo + '\'' +
-                ", status=" + status +
-                ", quarto=" + quarto +
-                ", paciente=" + paciente +
-                '}';
-    }
 }

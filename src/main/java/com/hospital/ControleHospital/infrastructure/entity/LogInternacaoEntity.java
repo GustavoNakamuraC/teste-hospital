@@ -1,11 +1,20 @@
 package com.hospital.ControleHospital.infrastructure.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity(name = "LogInternacao")
 @Table(name = "logs_internacao")
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class LogInternacaoEntity {
 
     @Id
@@ -22,36 +31,4 @@ public class LogInternacaoEntity {
 
     private LocalDateTime dataInternamento;
     private LocalDateTime dataAlta;
-
-    public LogInternacaoEntity() {
-    }
-
-    public LogInternacaoEntity(Long id, LeitoEntity leito, PacienteEntity paciente, LocalDateTime dataInternamento, LocalDateTime dataAlta) {
-        this.id = id;
-        this.leito = leito;
-        this.paciente = paciente;
-        this.dataInternamento = dataInternamento;
-        this.dataAlta = dataAlta;
-    }
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public LeitoEntity getLeito() {
-        return leito;
-    }
-
-    public PacienteEntity getPaciente() {
-        return paciente;
-    }
-
-    public LocalDateTime getDataInternamento() {
-        return dataInternamento;
-    }
-
-    public LocalDateTime getDataAlta() {
-        return dataAlta;
-    }
 }

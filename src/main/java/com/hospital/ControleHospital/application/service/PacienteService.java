@@ -3,20 +3,18 @@ package com.hospital.ControleHospital.application.service;
 import com.hospital.ControleHospital.application.exception.PacienteNaoEncontradoException;
 import com.hospital.ControleHospital.domain.Paciente;
 import com.hospital.ControleHospital.infrastructure.dataprovider.PacienteDataProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class PacienteService {
 
-    private static final Logger log = LoggerFactory.getLogger(PacienteService.class);
-
-    @Autowired
-    private PacienteDataProvider dataProvider;
+    private final PacienteDataProvider dataProvider;
 
     public Paciente cadastrarPaciente(Paciente novoPaciente) {
         log.info("Cadastrando paciente: {}",  novoPaciente);

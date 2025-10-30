@@ -5,9 +5,8 @@ import com.hospital.ControleHospital.application.exception.LogInternacaoNaoEncon
 import com.hospital.ControleHospital.application.exception.PacienteInternadoException;
 import com.hospital.ControleHospital.domain.*;
 import com.hospital.ControleHospital.infrastructure.dataprovider.LogInternacaoDataProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -15,21 +14,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class LogInternacaoService {
 
-    private static final Logger log = LoggerFactory.getLogger(LogInternacaoService.class);
-
-    @Autowired
-    private LogInternacaoDataProvider dataprovider;
-
-    @Autowired
-    private LeitoService leitoService;
-
-    @Autowired
-    private PacienteService pacienteService;
-
-    @Autowired
-    private QuartoService quartoService;
+    private final LogInternacaoDataProvider dataprovider;
+    private final LeitoService leitoService;
+    private final PacienteService pacienteService;
+    private final QuartoService quartoService;
 
     public LogInternacao internarPaciente(String alaEspecialidade, Long idPaciente) {
         log.info("Iniciando internacao paciente. Especialidade: {}, Id do paciente: {}", alaEspecialidade, idPaciente);
