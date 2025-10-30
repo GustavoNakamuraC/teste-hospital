@@ -18,4 +18,10 @@ public class PacienteEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+
+    @ManyToOne
+    @JoinColumn(name = "medico_id")
+    private MedicoEntity medico;
+
+
 }

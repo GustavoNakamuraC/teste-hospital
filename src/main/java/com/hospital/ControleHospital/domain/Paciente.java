@@ -13,4 +13,5 @@ public class Paciente {
 
     private Long id;
     private String nome;
+    private Medico medico;
 }
